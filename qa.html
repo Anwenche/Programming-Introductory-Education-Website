@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>常见问答 - Python学习问题汇总</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        nav { background: #2c3e50; padding: 1rem; }
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .qa-item { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; transition: box-shadow 0.3s; }
+        .qa-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .qa-question { font-weight: bold; color: #2c3e50; margin-bottom: 0.8rem; }
+        .qa-answer { color: #34495e; line-height: 1.6; }
+        .question-form { margin: 3rem 0; padding: 2rem; background: #f8f9fa; border-radius: 8px; }
+        .form-group { margin: 1rem 0; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        button { background: #3498db; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #2980b9; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href=" ">首页（课程大纲）</a ></li>
+            <li><a href="tutorial.html">教程详情</a ></li>
+            <li><a href="practice.html">在线练习</a ></li>
+            <li><a href="qa.html">常见问答</a ></li>
+            <li><a href="download.html">资料下载</a ></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Python学习常见问答汇总</h1>
+        <p>整理初学者高频问题，如有其他疑问可在下方提交</p >
+
+        <!-- 常见问答列表 -->
+        <div class="qa-item">
+            <div class="qa-question">Q1：Python中变量名有什么命名规则？</div>
+            <div class="qa-answer">A：变量名只能包含字母、数字和下划线，且不能以数字开头；不能使用Python关键字（如if、for、def等）；区分大小写（如name和Name是两个不同变量）；建议使用下划线命名法（如user_name），避免中文变量名。</div>
+        </div>
+
+        <div class="qa-item">
+            <div class="qa-question">Q2：运行代码时提示“IndentationError: unexpected indent”是什么原因？</div>
+            <div class="qa-answer">A：这是缩进错误，Python对缩进敏感（用于区分代码块）。解决方法：确保同一代码块的缩进一致（推荐4个空格）；不要混合使用空格和Tab键；检查是否多缩进或少缩进了代码行。</div>
+        </div>
+
+        <div class="qa-item">
+            <div class="qa-question">Q3：如何在Python中读取和写入文件？</div>
+            <div class="qa-answer">A：使用open()函数，语法：<br>
+                读取文件：f = open("file.txt", "r", encoding="utf-8") → content = f.read() → f.close()<br>
+                写入文件：f = open("file.txt", "w", encoding="utf-8") → f.write("内容") → f.close()<br>
+                推荐使用with语句（自动关闭文件）：with open("file.txt", "r") as f: content = f.read()
+            </div>
+        </div>
+
+        <div class="qa-item">
+            <div class="qa-question">Q4：列表和字典的区别是什么？分别用在什么场景？</div>
+            <div class="qa-answer">A：列表（list）用[]表示，按索引存储元素，元素可重复，适合有序数据（如成绩列表、待办事项）；字典（dict）用{}表示，按键值对存储，键唯一，适合通过键快速查找数据（如学生信息、配置参数）。</div>
+        </div>
+
+        <!-- 提问表单 -->
+        <div class="question-form">
+            <h2>提交你的问题</h2>
+            <form onsubmit="submitQuestion(); return false;">
+                <div class="form-group">
+                    <label for="user-name">你的昵称</label>
+                    <input type="text" id="user-name" required placeholder="请输入昵称">
+                </div>
+                <div class="form-group">
+                    <label for="user-question">问题内容</label>
+                    <textarea id="user-question" rows="4" required placeholder="请详细描述你的问题..."></textarea>
+                </div>
+                <button type="submit">提交问题</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // 提交问题提示
+        function submitQuestion() {
+            const name = document.getElementById("user-name").value;
+            alert(`感谢 ${name} 的提问！我们会尽快整理回复～`);
+            document.getElementById("user-name").value = "";
+            document.getElementById("user-question").value = "";
+        }
+    </script>
+</body>
+</html>

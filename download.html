@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>资料下载 - Python学习资源</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        nav { background: #2c3e50; padding: 1rem; }
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .resource-card { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; transition: box-shadow 0.3s; }
+        .resource-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .resource-info h3 { color: #2c3e50; margin-bottom: 0.5rem; }
+        .resource-info p { color: #7f8c8d; }
+        .download-btn { background: #e67e22; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; text-decoration: none; }
+        .download-btn:hover { background: #d35400; }
+        .resource-category { margin: 2rem 0; }
+        .resource-category h2 { border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href=" ">首页（课程大纲）</a ></li>
+            <li><a href="tutorial.html">教程详情</a ></li>
+            <li><a href="practice.html">在线练习</a ></li>
+            <li><a href="qa.html">常见问答</a ></li>
+            <li><a href="download.html">资料下载</a ></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Python学习资源下载中心</h1>
+        <p>包含课件、代码源码、学习书单等资源，点击按钮即可下载</p >
+
+        <!-- 课件类资源 -->
+        <div class="resource-category">
+            <h2>一、课程课件</h2>
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Python语法精讲PPT（完整版）</h3>
+                    <p>包含变量、循环、函数、项目实战等所有知识点，共30页</p >
+                </div>
+                <a href="#" class="download-btn" onclick="alert('课件已开始下载～')">下载PPT</a >
+            </div>
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Python学习笔记（PDF版）</h3>
+                    <p>整理核心知识点、易错点及解题思路，适合复习使用</p >
+                </div>
+                <a href="#" class="download-btn" onclick="alert('笔记已开始下载～')">下载PDF</a >
+            </div>
+        </div>
+
+        <!-- 代码源码类资源 -->
+        <div class="resource-category">
+            <h2>二、实战项目源码</h2>
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>5个实战项目完整源码</h3>
+                    <p>包含计算器、待办清单、猜数字游戏、简易爬虫、数据可视化源码</p >
+                </div>
+                <a href="#" class="download-btn" onclick="alert('源码压缩包已开始下载～')">下载源码</a >
+            </div>
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>在线练习参考答案</h3>
+                    <p>15道练习的完整代码及解析，帮助理解解题思路</p >
+                </div>
+                <a href="#" class="download-btn" onclick="alert('参考答案已开始下载～')">下载答案</a >
+            </div>
+        </div>
+
+        <!-- 推荐书单类资源 -->
+        <div class="resource-category">
+            <h2>三、推荐学习书单</h2>
+            <div class="resource-card">
+                <div class="resource-info">
+                    <h3>Python入门推荐书单（Excel版）</h3>
+                    <p>包含10本入门级书籍，标注难度、适合人群及推荐理由</p >
+                </div>
+                <a href="#" class="download-btn" onclick="alert('书单已开始下载～')">下载书单</a >
+            </div>
+        </div>
+    </div>
+</body>
+</html>

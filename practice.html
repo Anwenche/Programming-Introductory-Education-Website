@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线练习 - Python代码测试</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        nav { background: #2c3e50; padding: 1rem; }
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
+        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+        .exercise { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
+        .code-editor { width: 100%; height: 200px; padding: 1rem; border: 1px solid #ccc; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 14px; resize: none; margin: 1rem 0; }
+        .output { margin: 1rem 0; padding: 1rem; background: #f5f5f5; border-radius: 4px; min-height: 50px; }
+        .correct { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        button { background: #2ecc71; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; margin-right: 1rem; }
+        button:hover { background: #27ae60; }
+        .reset-btn { background: #e74c3c; }
+        .reset-btn:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+    <nav>
+        <ul class="nav-links">
+            <li><a href=" ">首页（课程大纲）</a ></li>
+            <li><a href="tutorial.html">教程详情</a ></li>
+            <li><a href="practice.html">在线练习</a ></li>
+            <li><a href="qa.html">常见问答</a ></li>
+            <li><a href="download.html">资料下载</a ></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <h1>Python在线练习 - 实时代码测试</h1>
+        <p>请在下方编辑器中编写代码，点击「运行代码」验证结果，完成练习后可查看答案</p >
+
+        <!-- 练习1：计算1-100的和 -->
+        <div class="exercise">
+            <h2>练习1：计算1到100的总和</h2>
+            <p>要求：使用循环计算1+2+...+100的结果</p >
+            <textarea class="code-editor" id="code1" placeholder="请在此编写Python代码...">
+# 请编写代码计算1到100的和
+sum = 0
+# 你的代码开始
+# 你的代码结束
+print(sum)</textarea>
+            <button onclick="runCode('code1', 'output1', 5050)">运行代码</button>
+            <button class="reset-btn" onclick="resetCode('code1')">重置代码</button>
+            <div class="output" id="output1"></div>
+            <button onclick="showAnswer('answer1')">查看参考答案</button>
+            <div id="answer1" style="display: none; margin-top: 1rem;" class="code-block">
+sum = 0<br>
+for i in range(1, 101):<br>
+    &nbsp;&nbsp;sum += i<br>
+print(sum)  # 输出：5050
+            </div>
+        </div>
+
+        <!-- 练习
