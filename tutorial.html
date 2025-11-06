@@ -3,137 +3,2126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>教程详情 - Python语法精讲</title>
+    <title>Python教程详情 - Python编程入门教育网站</title>
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        nav { background: #2c3e50; padding: 1rem; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; }
-        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .section { margin: 3rem 0; }
-        .section h2 { border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1rem; }
-        .code-block { background: #f5f5f5; padding: 1rem; border-radius: 4px; font-family: 'Courier New', monospace; margin: 1rem 0; overflow-x: auto; }
-        .case-card { border: 1px solid #eee; border-radius: 8px; padding: 1rem; margin: 1rem 0; }
-        .toggle-btn { background: #eee; border: none; padding: 0.3rem 0.8rem; border-radius: 4px; cursor: pointer; margin-bottom: 1rem; }
+        /* 全局变量定义 */
+        :root {
+            /* 颜色系统 */
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #a855f7;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            
+            /* 尺寸与间距 */
+            --border-radius-card: 16px;
+            --border-radius-btn: 8px;
+            --border-radius-img: 12px;
+            --shadow-card: 0 10px 25px -5px rgba(99, 102, 241, 0.08);
+            --shadow-card-hover: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+            --shadow-btn: 0 4px 6px -1px rgba(99, 102, 241, 0.1), 0 2px 4px -1px rgba(99, 102, 241, 0.06);
+            
+            /* 过渡动画 */
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.4s ease;
+        }
+        
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 标题样式 */
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary-dark);
+        }
+        
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar .logo i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* 汉堡菜单样式 */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        /* 主内容区域样式 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            margin-top: 80px;
+        }
+        
+        .section {
+            margin-bottom: 6rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* 语法讲解折叠面板样式 */
+        .accordion {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+        
+        .accordion-item {
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all var(--transition-normal);
+        }
+        
+        .accordion-item:last-child {
+            border-bottom: none;
+        }
+        
+        .accordion-header {
+            padding: 1.5rem 2rem;
+            background-color: var(--card-bg);
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+        }
+        
+        .accordion-header:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        
+        .accordion-header h3 {
+            margin-bottom: 0;
+            font-size: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .accordion-header h3 i {
+            color: var(--primary-color);
+        }
+        
+        .accordion-icon {
+            font-size: 1rem;
+            color: var(--primary-color);
+            transition: transform var(--transition-normal);
+        }
+        
+        .accordion-content {
+            padding: 0 2rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-slow), padding var(--transition-slow);
+            background-color: rgba(248, 250, 252, 0.5);
+        }
+        
+        .accordion-item.active .accordion-content {
+            padding: 2rem;
+            max-height: 2000px;
+        }
+        
+        .accordion-item.active .accordion-icon {
+            transform: rotate(180deg);
+        }
+        
+        /* 代码块样式 */
+        .code-block {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border-radius: var(--border-radius-btn);
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+        
+        .code-block pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        
+        .code-comment {
+            color: #94a3b8;
+        }
+        
+        .code-keyword {
+            color: #f472b6;
+        }
+        
+        .code-string {
+            color: #34d399;
+        }
+        
+        .code-number {
+            color: #60a5fa;
+        }
+        
+        .code-variable {
+            color: #a78bfa;
+        }
+        
+        /* 实例卡片样式 */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .case-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+        
+        .case-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .case-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+            border-radius: var(--border-radius-img) var(--border-radius-img) 0 0;
+        }
+        
+        .case-card:hover .case-image img {
+            transform: scale(1.03);
+        }
+        
+        .case-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .case-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+        
+        .case-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .case-tag {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .case-content p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .case-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius-btn);
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow-btn);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2), 0 4px 6px -2px rgba(99, 102, 241, 0.1);
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* 学习路径指示器 */
+        .learning-path {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .path-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .path-header h3 {
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .path-header h3 i {
+            color: var(--primary-color);
+        }
+        
+        .path-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        .path-bar {
+            flex: 1;
+            height: 8px;
+            background-color: var(--bg-color);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .path-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 4px;
+            transition: width var(--transition-slow);
+        }
+        
+        .path-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .path-step {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border-radius: var(--border-radius-btn);
+            transition: all var(--transition-normal);
+        }
+        
+        .path-step:hover {
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.875rem;
+            flex-shrink: 0;
+        }
+        
+        .step-number.completed {
+            background-color: #10b981;
+        }
+        
+        .step-number.current {
+            background-color: var(--primary-color);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.2);
+        }
+        
+        .step-content h4 {
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+        
+        .step-content p {
+            font-size: 0.75rem;
+            margin-bottom: 0;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+            color: white;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-light);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 3rem 1.5rem;
+            }
+            
+            .path-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--card-bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right var(--transition-normal);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 1000;
+            }
+            
+            .accordion-header {
+                padding: 1.25rem 1.5rem;
+            }
+            
+            .accordion-content {
+                padding: 0 1.5rem;
+            }
+            
+            .accordion-item.active .accordion-content {
+                padding: 1.5rem;
+            }
+            
+            .cases-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .case-actions {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 2rem 1rem;
+                margin-top: 70px;
+            }
+            
+            .navbar {
+                padding: 0.75rem 1rem;
+            }
+            
+            .section {
+                margin-bottom: 4rem;
+            }
+            
+            .learning-path {
+                padding: 1.5rem;
+            }
+            
+            .path-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .code-block {
+                padding: 1rem;
+                font-size: 0.75rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">首页（课程大纲）</a ></li>
-            <li><a href="tutorial.html">教程详情</a ></li>
-            <li><a href="practice.html">在线练习</a ></li>
-            <li><a href="qa.html">常见问答</a ></li>
-            <li><a href="download.html">资料下载</a ></li>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-code"></i>
+            Python学习平台
+        </a>
+        
+        <button class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+        </button>
+        
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">首页</a></li>
+            <li><a href="tutorial.html" class="active">教程详情</a></li>
+            <li><a href="practice.html">在线练习</a></li>
+            <li><a href="qa.html">常见问答</a></li>
+            <li><a href="download.html">资料下载</a></li>
         </ul>
     </nav>
-
-    <div class="container">
-        <h1>Python语法精讲 & 实例演示</h1>
-
-        <!-- 语法精讲 section -->
-        <div class="section" id="syntax">
-            <h2>一、核心语法精讲</h2>
-            
-            <!-- 可折叠内容：变量与数据类型 -->
-            <button class="toggle-btn" onclick="toggleContent('var-content')">1. 变量与数据类型（点击展开/折叠）</button>
-            <div id="var-content" style="display: none;">
-                <p>Python变量无需声明类型，直接赋值即可：</p >
-                <div class="code-block">
-                    # 整数类型
-                    age = 20<br>
-                    # 字符串类型
-                    name = "Python学习者"<br>
-                    # 列表类型
-                    scores = [90, 85, 95]<br>
-                    # 字典类型
-                    student = {"name": "小明", "age": 18}
+    
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 学习路径指示器 -->
+        <section class="container">
+            <div class="learning-path">
+                <div class="path-header" id="pathHeader">
+                    <h3><i class="fas fa-road"></i> Python学习路径 <i class="fas fa-chevron-down path-toggle" id="pathToggle"></i></h3>
+                    <div class="path-progress">
+                        <span>3/12 章节</span>
+                        <div class="path-bar">
+                            <div class="path-fill" style="width: 25%;"></div>
+                        </div>
+                        <span>25%</span>
+                    </div>
                 </div>
-                <p>常用数据类型：int（整数）、str（字符串）、list（列表）、dict（字典）、bool（布尔值）</p >
-            </div>
-
-            <!-- 可折叠内容：循环结构 -->
-            <button class="toggle-btn" onclick="toggleContent('loop-content')">2. 循环结构（点击展开/折叠）</button>
-            <div id="loop-content" style="display: none;">
-                <p>for循环（遍历序列）和while循环（条件循环）：</p >
-                <div class="code-block">
-                    # for循环遍历列表
-                    fruits = ["苹果", "香蕉", "橙子"]<br>
-                    for fruit in fruits:<br>
-                        &nbsp;&nbsp;print(fruit)<br><br>
-                    # while循环（计算1-10的和）
-                    sum = 0<br>
-                    i = 1<br>
-                    while i <= 10:<br>
-                        &nbsp;&nbsp;sum += i<br>
-                        &nbsp;&nbsp;i += 1<br>
-                    print("总和：", sum)
+                <div class="path-steps" id="allPathSteps">
+                    <!-- 默认显示的前4个章节 -->
+                    <div class="path-step">
+                        <div class="step-number completed">1</div>
+                        <div class="step-content">
+                            <h4>环境搭建</h4>
+                            <p>已完成</p>
+                        </div>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number completed">2</div>
+                        <div class="step-content">
+                            <h4>变量与数据类型</h4>
+                            <p>已完成</p>
+                        </div>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number current">3</div>
+                        <div class="step-content">
+                            <h4>控制流语句</h4>
+                            <p>当前学习</p>
+                        </div>
+                    </div>
+                    <div class="path-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>函数定义与调用</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <!-- 隐藏的章节，将在点击展开后显示 -->
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>列表与元组</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h4>字典与集合</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">7</div>
+                        <div class="step-content">
+                            <h4>面向对象编程基础</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">8</div>
+                        <div class="step-content">
+                            <h4>文件操作</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">9</div>
+                        <div class="step-content">
+                            <h4>异常处理</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">10</div>
+                        <div class="step-content">
+                            <h4>模块与包</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">11</div>
+                        <div class="step-content">
+                            <h4>常用标准库</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <div class="path-step hidden-step" style="display: none;">
+                        <div class="step-number">12</div>
+                        <div class="step-content">
+                            <h4>综合项目实战</h4>
+                            <p>未开始</p>
+                        </div>
+                    </div>
+                    <!-- 显示/隐藏更多章节的切换按钮 -->
+                    <div class="path-toggle-btn" id="expandAllBtn">
+                        <a href="javascript:void(0)" class="btn btn-outline">
+                            <i class="fas fa-plus"></i>
+                            显示全部12个章节
+                        </a>
+                    </div>
                 </div>
             </div>
+        </section>
+        
+        <!-- 语法讲解部分 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Python语法精讲</h2>
+                
+                <div class="accordion">
+                    <!-- 变量与数据类型 -->
+                    <div class="accordion-item active">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-calculator"></i> 变量与数据类型</h3>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <h4>变量的定义</h4>
+                            <p>在Python中，变量是用来存储数据的容器，不需要声明类型，直接赋值即可使用。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 变量赋值示例</span>
+<span class="code-variable">name</span> = <span class="code-string">"Python学习者"</span>
+<span class="code-variable">age</span> = <span class="code-number">18</span>
+<span class="code-variable">height</span> = <span class="code-number">1.75</span>
+<span class="code-variable">is_student</span> = <span class="code-keyword">True</span></pre>
+                            </div>
+                            
+                            <h4>基本数据类型</h4>
+                            <p>Python支持多种数据类型，常见的包括：</p>
+                            <ul>
+                                <li><strong>整数 (int):</strong> 如 10, -5, 0</li>
+                                <li><strong>浮点数 (float):</strong> 如 3.14, -2.5</li>
+                                <li><strong>字符串 (str):</strong> 如 "Hello", 'Python'</li>
+                                <li><strong>布尔值 (bool):</strong> True 或 False</li>
+                                <li><strong>列表 (list):</strong> 可变序列，如 [1, 2, 3]</li>
+                                <li><strong>元组 (tuple):</strong> 不可变序列，如 (1, 2, 3)</li>
+                                <li><strong>字典 (dict):</strong> 键值对集合，如 {"name": "Python", "version": 3.8}</li>
+                                <li><strong>集合 (set):</strong> 无序不重复元素集合，如 {1, 2, 3}</li>
+                            </ul>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 不同数据类型示例</span>
+<span class="code-variable">numbers_list</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>]
+<span class="code-variable">coordinates</span> = (<span class="code-number">10.5</span>, <span class="code-number">20.3</span>)
+<span class="code-variable">person</span> = {
+    <span class="code-string">"name"</span>: <span class="code-string">"张三"</span>,
+    <span class="code-string">"age"</span>: <span class="code-number">25</span>,
+    <span class="code-string">"city"</span>: <span class="code-string">"北京"</span>
+}
+<span class="code-variable">unique_numbers</span> = {<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">3</span>, <span class="code-number">4</span>}  <span class="code-comment"># 自动去重</span></pre>
+                            </div>
+                            
+                            <h4>类型转换</h4>
+                            <p>Python提供了多种内置函数来进行类型转换：</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 类型转换示例</span>
+<span class="code-variable">num_str</span> = <span class="code-string">"123"</span>
+<span class="code-variable">num_int</span> = <span class="code-keyword">int</span>(<span class="code-variable">num_str</span>)       <span class="code-comment"># 字符串转整数</span>
+<span class="code-variable">num_float</span> = <span class="code-keyword">float</span>(<span class="code-variable">num_int</span>)     <span class="code-comment"># 整数转浮点数</span>
+<span class="code-variable">result_str</span> = <span class="code-keyword">str</span>(<span class="code-variable">num_float</span>)    <span class="code-comment"># 浮点数转字符串</span>
 
-            <!-- 可折叠内容：函数定义 -->
-            <button class="toggle-btn" onclick="toggleContent('func-content')">3. 函数定义（点击展开/折叠）</button>
-            <div id="func-content" style="display: none;">
-                <p>用def关键字定义函数，支持参数和返回值：</p >
-                <div class="code-block">
-                    # 定义一个计算两数之和的函数
-                    def add(a, b):<br>
-                        &nbsp;&nbsp;return a + b<br><br>
-                    # 调用函数
-                    result = add(3, 5)<br>
-                    print("结果：", result)  # 输出：8
+<span class="code-variable">num_list</span> = [<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>]
+<span class="code-variable">num_tuple</span> = <span class="code-keyword">tuple</span>(<span class="code-variable">num_list</span>)    <span class="code-comment"># 列表转元组</span>
+<span class="code-variable">num_set</span> = <span class="code-keyword">set</span>(<span class="code-variable">num_list</span>)      <span class="code-comment"># 列表转集合</span></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 控制流语句 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-code-branch"></i> 控制流语句</h3>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <h4>条件语句 (if-elif-else)</h4>
+                            <p>条件语句用于根据不同的条件执行不同的代码块。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 条件语句示例</span>
+<span class="code-variable">score</span> = <span class="code-number">85</span>
+
+<span class="code-keyword">if</span> <span class="code-variable">score</span> >= <span class="code-number">90</span>:
+    <span class="code-keyword">print</span>(<span class="code-string">"优秀"</span>)
+<span class="code-keyword">elif</span> <span class="code-variable">score</span> >= <span class="code-number">80</span>:
+    <span class="code-keyword">print</span>(<span class="code-string">"良好"</span>)
+<span class="code-keyword">elif</span> <span class="code-variable">score</span> >= <span class="code-number">60</span>:
+    <span class="code-keyword">print</span>(<span class="code-string">"及格"</span>)
+<span class="code-keyword">else</span>:
+    <span class="code-keyword">print</span>(<span class="code-string">"不及格"</span>)</pre>
+                            </div>
+                            
+                            <h4>循环语句</h4>
+                            <p>Python提供了两种主要的循环结构：for循环和while循环。</p>
+                            
+                            <h5>for循环</h5>
+                            <div class="code-block">
+                                <pre><span class="code-comment"># for循环示例</span>
+<span class="code-comment"># 遍历列表</span>
+<span class="code-variable">fruits</span> = [<span class="code-string">"苹果"</span>, <span class="code-string">"香蕉"</span>, <span class="code-string">"橙子"</span>]
+<span class="code-keyword">for</span> <span class="code-variable">fruit</span> <span class="code-keyword">in</span> <span class="code-variable">fruits</span>:
+    <span class="code-keyword">print</span>(<span class="code-variable">fruit</span>)
+
+<span class="code-comment"># 使用range函数</span>
+<span class="code-keyword">for</span> <span class="code-variable">i</span> <span class="code-keyword">in</span> <span class="code-keyword">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>):
+    <span class="code-keyword">print</span>(<span class="code-variable">i</span>)  <span class="code-comment"># 输出1到5</span>
+
+<span class="code-comment"># 遍历字典</span>
+<span class="code-variable">person</span> = {
+    <span class="code-string">"name"</span>: <span class="code-string">"李四"</span>,
+    <span class="code-string">"age"</span>: <span class="code-number">30</span>,
+    <span class="code-string">"city"</span>: <span class="code-string">"上海"</span>
+}
+<span class="code-keyword">for</span> <span class="code-variable">key</span>, <span class="code-variable">value</span> <span class="code-keyword">in</span> <span class="code-variable">person</span>.<span class="code-keyword">items</span>():
+    <span class="code-keyword">print</span>(<span class="code-variable">key</span>, <span class="code-string">":"</span>, <span class="code-variable">value</span>)</pre>
+                            </div>
+                            
+                            <h5>while循环</h5>
+                            <div class="code-block">
+                                <pre><span class="code-comment"># while循环示例</span>
+<span class="code-variable">count</span> = <span class="code-number">1</span>
+<span class="code-keyword">while</span> <span class="code-variable">count</span> <= <span class="code-number">5</span>:
+    <span class="code-keyword">print</span>(<span class="code-string">"计数: "</span>, <span class="code-variable">count</span>)
+    <span class="code-variable">count</span> += <span class="code-number">1</span>  <span class="code-comment"># 递增计数</span>
+
+<span class="code-comment"># 使用break跳出循环</span>
+<span class="code-variable">number</span> = <span class="code-number">0</span>
+<span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+    <span class="code-variable">number</span> += <span class="code-number">1</span>
+    <span class="code-keyword">if</span> <span class="code-variable">number</span> > <span class="code-number">10</span>:
+        <span class="code-keyword">break</span>  <span class="code-comment"># 跳出循环</span>
+    <span class="code-keyword">if</span> <span class="code-variable">number</span> % <span class="code-number">2</span> == <span class="code-number">0</span>:
+        <span class="code-keyword">continue</span>  <span class="code-comment"># 跳过本次循环</span>
+    <span class="code-keyword">print</span>(<span class="code-variable">number</span>)</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 函数定义与调用 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-code"></i> 函数定义与调用</h3>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <h4>函数的定义</h4>
+                            <p>函数是组织好的、可重复使用的代码块，用于执行特定的任务。在Python中，使用def关键字定义函数。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 基本函数定义</span>
+<span class="code-keyword">def</span> <span class="code-keyword">greet</span>():    <span class="code-comment"># 无参数函数</span>
+    <span class="code-keyword">print</span>(<span class="code-string">"你好，欢迎学习Python!"</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">greet_person</span>(<span class="code-variable">name</span>):  <span class="code-comment"># 带参数函数</span>
+    <span class="code-keyword">print</span>(<span class="code-string">f"你好，{</span><span class="code-variable">name</span><span class="code-string">}！"</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">add_numbers</span>(<span class="code-variable">a</span>, <span class="code-variable">b</span>):  <span class="code-comment"># 带返回值函数</span>
+    <span class="code-keyword">return</span> <span class="code-variable">a</span> + <span class="code-variable">b</span></pre>
+                            </div>
+                            
+                            <h4>函数的调用</h4>
+                            <p>定义函数后，可以通过函数名()来调用函数，传递相应的参数。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 调用函数</span>
+<span class="code-keyword">greet</span>()  <span class="code-comment"># 调用无参数函数</span>
+<span class="code-keyword">greet_person</span>(<span class="code-string">"张三"</span>)  <span class="code-comment"># 调用带参数函数</span>
+
+<span class="code-variable">result</span> = <span class="code-keyword">add_numbers</span>(<span class="code-number">5</span>, <span class="code-number">3</span>)  <span class="code-comment"># 调用带返回值函数</span>
+<span class="code-keyword">print</span>(<span class="code-variable">result</span>)  <span class="code-comment"># 输出: 8</span></pre>
+                            </div>
+                            
+                            <h4>函数参数类型</h4>
+                            <p>Python函数支持多种参数类型：</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 不同类型的参数</span>
+<span class="code-keyword">def</span> <span class="code-keyword">describe_person</span>(<span class="code-variable">name</span>, <span class="code-variable">age</span>=<span class="code-number">18</span>, <span class="code-variable">city</span>=<span class="code-string">"北京"</span>):  <span class="code-comment"># 默认参数</span>
+    <span class="code-keyword">print</span>(<span class="code-string">f"姓名: {</span><span class="code-variable">name</span><span class="code-string">}, 年龄: {</span><span class="code-variable">age</span><span class="code-string">}, 城市: {</span><span class="code-variable">city</span><span class="code-string">}"</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">sum_numbers</span>(*<span class="code-variable">args</span>):  <span class="code-comment"># 不定长位置参数</span>
+    <span class="code-keyword">return</span> <span class="code-keyword">sum</span>(<span class="code-variable">args</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">print_info</span>(**<span class="code-variable">kwargs</span>):  <span class="code-comment"># 不定长关键字参数</span>
+    <span class="code-keyword">for</span> <span class="code-variable">key</span>, <span class="code-variable">value</span> <span class="code-keyword">in</span> <span class="code-variable">kwargs</span>.<span class="code-keyword">items</span>():  
+        <span class="code-keyword">print</span>(<span class="code-variable">key</span>, <span class="code-string">":"</span>, <span class="code-variable">value</span>)
+
+<span class="code-comment"># 调用示例</span>
+<span class="code-keyword">describe_person</span>(<span class="code-string">"李四"</span>)  <span class="code-comment"># 使用默认参数</span>
+<span class="code-keyword">describe_person</span>(<span class="code-string">"王五"</span>, <span class="code-number">25</span>, <span class="code-string">"上海"</span>)  <span class="code-comment"># 覆盖默认参数</span>
+<span class="code-keyword">describe_person</span>(<span class="code-string">"赵六"</span>, city=<span class="code-string">"广州"</span>)  <span class="code-comment"># 使用关键字参数</span>
+
+<span class="code-variable">total</span> = <span class="code-keyword">sum_numbers</span>(<span class="code-number">1</span>, <span class="code-number">2</span>, <span class="code-number">3</span>, <span class="code-number">4</span>, <span class="code-number">5</span>)
+<span class="code-keyword">print</span>(<span class="code-variable">total</span>)  <span class="code-comment"># 输出: 15</span>
+
+<span class="code-keyword">print_info</span>(name=<span class="code-string">"小明"</span>, age=<span class="code-number">20</span>, major=<span class="code-string">"计算机科学"</span>)</pre>
+                            </div>
+                            
+                            <h4>Lambda函数（匿名函数）</h4>
+                            <p>Lambda函数是一种小的匿名函数，可以接受任意数量的参数，但只能有一个表达式。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># Lambda函数示例</span>
+<span class="code-variable">add</span> = <span class="code-keyword">lambda</span> <span class="code-variable">x</span>, <span class="code-variable">y</span>: <span class="code-variable">x</span> + <span class="code-variable">y</span>
+<span class="code-keyword">print</span>(<span class="code-variable">add</span>(<span class="code-number">5</span>, <span class="code-number">3</span>))  <span class="code-comment"># 输出: 8</span>
+
+<span class="code-comment"># 与内置函数一起使用</span>
+<span class="code-variable">numbers</span> = [<span class="code-number">1</span>, <span class="code-number">3</span>, <span class="code-number">5</span>, <span class="code-number">7</span>, <span class="code-number">9</span>]
+<span class="code-variable">doubled</span> = <span class="code-keyword">list</span>(<span class="code-keyword">map</span>(<span class="code-keyword">lambda</span> <span class="code-variable">x</span>: <span class="code-variable">x</span> * <span class="code-number">2</span>, <span class="code-variable">numbers</span>))
+<span class="code-keyword">print</span>(<span class="code-variable">doubled</span>)  <span class="code-comment"># 输出: [2, 6, 10, 14, 18]</span>
+
+<span class="code-variable">evens</span> = <span class="code-keyword">list</span>(<span class="code-keyword">filter</span>(<span class="code-keyword">lambda</span> <span class="code-variable">x</span>: <span class="code-variable">x</span> % <span class="code-number">2</span> == <span class="code-number">0</span>, <span class="code-variable">numbers</span>))
+<span class="code-keyword">print</span>(<span class="code-variable">evens</span>)  <span class="code-comment"># 输出: []（因为没有偶数）</span></pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 列表与字典 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-list-ul"></i> 列表与字典</h3>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <h4>列表（List）操作</h4>
+                            <p>列表是Python中最常用的数据结构之一，是一个有序的可变序列。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 列表基本操作</span>
+<span class="code-variable">fruits</span> = [<span class="code-string">"苹果"</span>, <span class="code-string">"香蕉"</span>, <span class="code-string">"橙子"</span>, <span class="code-string">"葡萄"</span>]
+
+<span class="code-comment"># 访问元素</span>
+<span class="code-keyword">print</span>(<span class="code-variable">fruits</span>[<span class="code-number">0</span>])  <span class="code-comment"># 输出: 苹果</span>
+<span class="code-keyword">print</span>(<span class="code-variable">fruits</span>[-<span class="code-number">1</span>])  <span class="code-comment"># 输出: 葡萄（倒数第一个元素）</span>
+
+<span class="code-comment"># 修改元素</span>
+<span class="code-variable">fruits</span>[<span class="code-number">1</span>] = <span class="code-string">"梨"</span>
+
+<span class="code-comment"># 添加元素</span>
+<span class="code-variable">fruits</span>.<span class="code-keyword">append</span>(<span class="code-string">"草莓"</span>)  <span class="code-comment"># 添加到末尾</span>
+<span class="code-variable">fruits</span>.<span class="code-keyword">insert</span>(<span class="code-number">0</span>, <span class="code-string">"西瓜"</span>)  <span class="code-comment"># 插入到指定位置</span>
+
+<span class="code-comment"># 删除元素</span>
+<span class="code-variable">fruits</span>.<span class="code-keyword">remove</span>(<span class="code-string">"橙子"</span>)  <span class="code-comment"># 按值删除</span>
+<span class="code-variable">removed</span> = <span class="code-variable">fruits</span>.<span class="code-keyword">pop</span>(<span class="code-number">1</span>)  <span class="code-comment"># 按索引删除并返回元素</span>
+
+<span class="code-comment"># 列表切片</span>
+<span class="code-variable">subset</span> = <span class="code-variable">fruits</span>[<span class="code-number">1</span>:<span class="code-number">3</span>]  <span class="code-comment"># 获取索引1到2的元素（不包含索引3）</span>
+
+<span class="code-comment"># 列表方法</span>
+<span class="code-keyword">print</span>(<span class="code-variable">fruits</span>.<span class="code-keyword">index</span>(<span class="code-string">"苹果"</span>))  <span class="code-comment"># 查找元素索引</span>
+<span class="code-keyword">print</span>(<span class="code-variable">fruits</span>.<span class="code-keyword">count</span>(<span class="code-string">"苹果"</span>))  <span class="code-comment"># 计算元素出现次数</span>
+<span class="code-variable">fruits</span>.<span class="code-keyword">sort</span>()  <span class="code-comment"># 排序</span>
+<span class="code-variable">fruits</span>.<span class="code-keyword">reverse</span>()  <span class="code-comment"># 反转</span>
+
+<span class="code-comment"># 列表推导式</span>
+<span class="code-variable">squares</span> = [<span class="code-variable">x</span>**<span class="code-number">2</span> <span class="code-keyword">for</span> <span class="code-variable">x</span> <span class="code-keyword">in</span> <span class="code-keyword">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>)]
+<span class="code-keyword">print</span>(<span class="code-variable">squares</span>)  <span class="code-comment"># 输出: [1, 4, 9, 16, 25]</span></pre>
+                            </div>
+                            
+                            <h4>字典（Dictionary）操作</h4>
+                            <p>字典是一种可变的、无序的键值对集合。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 字典基本操作</span>
+<span class="code-variable">person</span> = {
+    <span class="code-string">"name"</span>: <span class="code-string">"张三"</span>,
+    <span class="code-string">"age"</span>: <span class="code-number">28</span>,
+    <span class="code-string">"city"</span>: <span class="code-string">"北京"</span>,
+    <span class="code-string">"skills"</span>: [<span class="code-string">"Python"</span>, <span class="code-string">"Java"</span>, <span class="code-string">"C++"</span>]
+}
+
+<span class="code-comment"># 访问值</span>
+<span class="code-keyword">print</span>(<span class="code-variable">person</span>[<span class="code-string">"name"</span>])  <span class="code-comment"># 输出: 张三</span>
+<span class="code-keyword">print</span>(<span class="code-variable">person</span>.get(<span class="code-string">"occupation"</span>, <span class="code-string">"未知"</span>))  <span class="code-comment"># 使用get方法，提供默认值</span>
+
+<span class="code-comment"># 修改值</span>
+<span class="code-variable">person</span>[<span class="code-string">"age"</span>] = <span class="code-number">29</span>
+
+<span class="code-comment"># 添加键值对</span>
+<span class="code-variable">person</span>[<span class="code-string">"occupation"</span>] = <span class="code-string">"工程师"</span>
+
+<span class="code-comment"># 删除键值对</span>
+<span class="code-variable">del</span> <span class="code-variable">person</span>[<span class="code-string">"city"</span>]
+<span class="code-variable">removed_value</span> = <span class="code-variable">person</span>.<span class="code-keyword">pop</span>(<span class="code-string">"skills"</span>)  <span class="code-comment"># 删除并返回值</span>
+
+<span class="code-comment"># 字典方法</span>
+<span class="code-keyword">print</span>(<span class="code-variable">person</span>.<span class="code-keyword">keys</span>())  <span class="code-comment"># 获取所有键</span>
+<span class="code-keyword">print</span>(<span class="code-variable">person</span>.<span class="code-keyword">values</span>())  <span class="code-comment"># 获取所有值</span>
+<span class="code-keyword">print</span>(<span class="code-variable">person</span>.<span class="code-keyword">items</span>())  <span class="code-comment"># 获取所有键值对</span>
+
+<span class="code-comment"># 字典推导式</span>
+<span class="code-variable">squares_dict</span> = {<span class="code-variable">x</span>: <span class="code-variable">x</span>**<span class="code-number">2</span> <span class="code-keyword">for</span> <span class="code-variable">x</span> <span class="code-keyword">in</span> <span class="code-keyword">range</span>(<span class="code-number">1</span>, <span class="code-number">6</span>)}
+<span class="code-keyword">print</span>(<span class="code-variable">squares_dict</span>)  <span class="code-comment"># 输出: {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}</span>
+
+<span class="code-comment"># 合并字典</span>
+<span class="code-variable">person</span>.<span class="code-keyword">update</span>({<span class="code-string">"email"</span>: <span class="code-string">"zhangsan@example.com"</span>, <span class="code-string">"phone"</span>: <span class="code-string">"13800138000"</span>})</pre>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 模块与包 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <h3><i class="fas fa-cubes"></i> 模块与包</h3>
+                            <i class="fas fa-chevron-down accordion-icon"></i>
+                        </div>
+                        <div class="accordion-content">
+                            <h4>模块（Module）</h4>
+                            <p>模块是一个包含Python定义和语句的文件，可以被其他程序导入使用。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 导入模块</span>
+<span class="code-keyword">import</span> <span class="code-variable">math</span>  <span class="code-comment"># 导入整个模块</span>
+<span class="code-keyword">from</span> <span class="code-variable">math</span> <span class="code-keyword">import</span> <span class="code-variable">pi</span>, <span class="code-variable">sqrt</span>  <span class="code-comment"># 导入模块中的特定函数或变量</span>
+<span class="code-keyword">from</span> <span class="code-variable">math</span> <span class="code-keyword">import</span> *  <span class="code-comment"># 导入模块中的所有内容（不推荐）</span>
+<span class="code-keyword">import</span> <span class="code-variable">math</span> <span class="code-keyword">as</span> <span class="code-variable">m</span>  <span class="code-comment"># 给模块起别名</span>
+
+<span class="code-comment"># 使用模块</span>
+<span class="code-keyword">print</span>(<span class="code-variable">math</span>.<span class="code-variable">pi</span>)  <span class="code-comment"># 输出: 3.141592653589793</span>
+<span class="code-keyword">print</span>(<span class="code-variable">sqrt</span>(<span class="code-number">16</span>))  <span class="code-comment"># 输出: 4.0</span>
+<span class="code-keyword">print</span>(<span class="code-variable">m</span>.<span class="code-variable">factorial</span>(<span class="code-number">5</span>))  <span class="code-comment"># 输出: 120</span></pre>
+                            </div>
+                            
+                            <h4>创建自己的模块</h4>
+                            <p>你可以创建自己的Python文件作为模块，然后在其他程序中导入使用。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 假设有一个名为 mymodule.py 的文件，内容如下：</span>
+<span class="code-comment"># def greet(name):</span>
+<span class="code-comment">#     return f"你好，{name}!"</span>
+<span class="code-comment"># </span>
+<span class="code-comment"># def add(a, b):</span>
+<span class="code-comment">#     return a + b</span>
+<span class="code-comment"># </span>
+<span class="code-comment"># PI = 3.14159</span>
+
+<span class="code-comment"># 在另一个文件中导入并使用</span>
+<span class="code-keyword">import</span> <span class="code-variable">mymodule</span>
+
+<span class="code-keyword">print</span>(<span class="code-variable">mymodule</span>.<span class="code-keyword">greet</span>(<span class="code-string">"Python学习者"</span>))
+<span class="code-keyword">print</span>(<span class="code-variable">mymodule</span>.<span class="code-keyword">add</span>(<span class="code-number">5</span>, <span class="code-number">3</span>))
+<span class="code-keyword">print</span>(<span class="code-variable">mymodule</span>.<span class="code-variable">PI</span>)</pre>
+                            </div>
+                            
+                            <h4>包（Package）</h4>
+                            <p>包是一种管理Python模块命名空间的方式，它是一个包含多个模块的目录。</p>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 包的结构示例：</span>
+<span class="code-comment"># mypackage/</span>
+<span class="code-comment">#     __init__.py</span>
+<span class="code-comment">#     module1.py</span>
+<span class="code-comment">#     module2.py</span>
+
+<span class="code-comment"># 导入包中的模块</span>
+<span class="code-keyword">from</span> <span class="code-variable">mypackage</span> <span class="code-keyword">import</span> <span class="code-variable">module1</span>
+<span class="code-keyword">from</span> <span class="code-variable">mypackage.module2</span> <span class="code-keyword">import</span> <span class="code-variable">some_function</span>
+
+<span class="code-comment"># 使用导入的模块和函数</span>
+<span class="code-variable">module1</span>.<span class="code-keyword">some_function</span>()
+<span class="code-variable">some_function</span>()</pre>
+                            </div>
+                            
+                            <h4>常用标准库模块</h4>
+                            <p>Python提供了丰富的标准库，以下是一些常用的模块：</p>
+                            <ul>
+                                <li><strong>os:</strong> 提供与操作系统交互的功能</li>
+                                <li><strong>sys:</strong> 提供与Python解释器交互的功能</li>
+                                <li><strong>datetime:</strong> 处理日期和时间</li>
+                                <li><strong>random:</strong> 生成随机数</li>
+                                <li><strong>json:</strong> 处理JSON数据</li>
+                                <li><strong>re:</strong> 正则表达式操作</li>
+                                <li><strong>math:</strong> 数学函数</li>
+                                <li><strong>collections:</strong> 提供额外的数据结构</li>
+                            </ul>
+                            
+                            <div class="code-block">
+                                <pre><span class="code-comment"># 常用标准库示例</span>
+<span class="code-keyword">import</span> <span class="code-variable">os</span>
+<span class="code-keyword">import</span> <span class="code-variable">datetime</span>
+<span class="code-keyword">import</span> <span class="code-variable">random</span>
+<span class="code-keyword">import</span> <span class="code-variable">json</span>
+
+<span class="code-comment"># os模块示例</span>
+<span class="code-keyword">print</span>(<span class="code-variable">os</span>.<span class="code-keyword">getcwd</span>())  <span class="code-comment"># 获取当前工作目录</span>
+<span class="code-keyword">print</span>(<span class="code-variable">os</span>.<span class="code-keyword">listdir</span>())  <span class="code-comment"># 列出当前目录下的文件和文件夹</span>
+
+<span class="code-comment"># datetime模块示例</span>
+<span class="code-variable">now</span> = <span class="code-variable">datetime</span>.<span class="code-variable">datetime</span>.<span class="code-keyword">now</span>()
+<span class="code-keyword">print</span>(<span class="code-variable">now</span>)  <span class="code-comment"># 输出当前日期和时间</span>
+<span class="code-keyword">print</span>(<span class="code-variable">now</span>.<span class="code-keyword">strftime</span>(<span class="code-string">"%Y-%m-%d %H:%M:%S"</span>))  <span class="code-comment"># 格式化输出</span>
+
+<span class="code-comment"># random模块示例</span>
+<span class="code-keyword">print</span>(<span class="code-variable">random</span>.<span class="code-keyword">random</span>())  <span class="code-comment"># 生成0-1之间的随机浮点数</span>
+<span class="code-keyword">print</span>(<span class="code-variable">random</span>.<span class="code-keyword">randint</span>(<span class="code-number">1</span>, <span class="code-number">100</span>))  <span class="code-comment"># 生成1-100之间的随机整数</span>
+<span class="code-variable">fruits</span> = [<span class="code-string">"苹果"</span>, <span class="code-string">"香蕉"</span>, <span class="code-string">"橙子"</span>]
+<span class="code-keyword">print</span>(<span class="code-variable">random</span>.<span class="code-keyword">choice</span>(<span class="code-variable">fruits</span>))  <span class="code-comment"># 从列表中随机选择一个元素</span>
+
+<span class="code-comment"># json模块示例</span>
+<span class="code-variable">data</span> = {<span class="code-string">"name"</span>: <span class="code-string">"张三"</span>, <span class="code-string">"age"</span>: <span class="code-number">25</span>}
+<span class="code-variable">json_str</span> = <span class="code-variable">json</span>.<span class="code-keyword">dumps</span>(<span class="code-variable">data</span>, ensure_ascii=<span class="code-keyword">False</span>)  <span class="code-comment"># 字典转JSON字符串</span>
+<span class="code-keyword">print</span>(<span class="code-variable">json_str</span>)
+<span class="code-variable">new_data</span> = <span class="code-variable">json</span>.<span class="code-keyword">loads</span>(<span class="code-variable">json_str</span>)  <span class="code-comment"># JSON字符串转字典</span>
+<span class="code-keyword">print</span>(<span class="code-variable">new_data</span>)</pre>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
+        </section>
+        
+        <!-- 实战案例部分 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Python实战案例</h2>
+                <div class="cases-grid">
+                    <!-- 案例1 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/180/800/450" alt="猜数字游戏">
+                        </div>
+                        <div class="case-content">
+                            <h3>猜数字游戏</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">while循环</span>
+                                <span class="case-tag">条件判断</span>
+                                <span class="case-tag">随机数</span>
+                            </div>
+                            <p>实现一个猜数字游戏，程序随机生成一个1-100之间的数字，玩家猜测数字的大小，程序给出提示直到猜对为止。</p>
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例2 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/0/800/450" alt="学生成绩管理系统">
+                        </div>
+                        <div class="case-content">
+                            <h3>学生成绩管理系统</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">字典</span>
+                                <span class="case-tag">列表</span>
+                                <span class="case-tag">函数</span>
+                            </div>
+                            <p>创建一个简单的学生成绩管理系统，可以添加、查询、修改和删除学生信息及成绩，并计算平均分。</p>
+                            
+                            <div class="case-questions">
+                                <p>本案例展示一个简单的学生成绩管理系统实现。</p>
+                            </div>
+                            
+                            <!-- 学生成绩管理系统的详细代码示例 -->
+                            <div class="code-block" id="student-management-code" style="display:none;">
+                                <pre><span class="code-comment"># 学生成绩管理系统</span>
 
-        <!-- 实例演示 section -->
-        <div class="section" id="cases">
-            <h2>二、实战实例演示</h2>
-            
-            <div class="case-card">
-                <h3>实例1：简易计算器</h3>
-                <p>功能：实现加减乘除四则运算</p >
-                <div class="code-block">
-                    def calculator(a, b, op):<br>
-                        &nbsp;&nbsp;if op == "+":<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;return a + b<br>
-                        &nbsp;&nbsp;elif op == "-":<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;return a - b<br>
-                        &nbsp;&nbsp;elif op == "*":<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;return a * b<br>
-                        &nbsp;&nbsp;elif op == "/":<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;return a / b if b != 0 else "除数不能为0"<br><br>
-                    # 测试
-                    print(calculator(10, 5, "+"))  # 15
-                </div>
-            </div>
-
-            <div class="case-card">
-                <h3>实例2：待办清单</h3>
-                <p>功能：添加、删除、查看待办事项</p >
-                <div class="code-block">
-                    todo_list = []<br><br>
-                    def add_todo(item):<br>
-                        &nbsp;&nbsp;todo_list.append(item)<br>
-                        &nbsp;&nbsp;print(f"已添加：{item}")<br><br>
-                    def show_todos():<br>
-                        &nbsp;&nbsp;print("待办清单：")<br>
-                        &nbsp;&nbsp;for i, item in enumerate(todo_list, 1):<br>
-                        &nbsp;&nbsp;&nbsp;&nbsp;print(f"{i}. {item}")<br><br>
-                    # 测试
-                    add_todo("学习Python语法")<br>
-                    show_todos()
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        // 折叠/展开内容函数
-        function toggleContent(id) {
-            const content = document.getElementById(id);
-            content.style.display = content.style.display === "none" ? "block" : "none";
+<span class="code-keyword">class</span> <span class="code-variable">StudentManagementSystem</span>:
+    <span class="code-keyword">def</span> <span class="code-keyword">__init__</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 初始化学生字典，以学生ID为键</span>
+        <span class="code-variable">self</span>.<span class="code-variable">students</span> = {}
+        <span class="code-variable">self</span>.<span class="code-variable">next_id</span> = <span class="code-number">1</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">add_student</span>(<span class="code-variable">self</span>, <span class="code-variable">name</span>, <span class="code-variable">age</span>, <span class="code-variable">scores</span>={}):
+        <span class="code-comment"># 添加学生</span>
+        <span class="code-variable">student_id</span> = <span class="code-variable">self</span>.<span class="code-variable">next_id</span>
+        <span class="code-variable">self</span>.<span class="code-variable">students</span>[<span class="code-variable">student_id</span>] = {
+            <span class="code-string">"id"</span>: <span class="code-variable">student_id</span>,
+            <span class="code-string">"name"</span>: <span class="code-variable">name</span>,
+            <span class="code-string">"age"</span>: <span class="code-variable">age</span>,
+            <span class="code-string">"scores"</span>: <span class="code-variable">scores</span>
         }
+        <span class="code-variable">self</span>.<span class="code-variable">next_id</span> += <span class="code-number">1</span>
+        <span class="code-keyword">return</span> <span class="code-variable">student_id</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_student</span>(<span class="code-variable">self</span>, <span class="code-variable">student_id</span>):
+        <span class="code-comment"># 获取学生信息</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">students</span>.get(<span class="code-variable">student_id</span>, <span class="code-keyword">None</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">update_student</span>(<span class="code-variable">self</span>, <span class="code-variable">student_id</span>, **<span class="code-variable">kwargs</span>):
+        <span class="code-comment"># 更新学生信息</span>
+        <span class="code-variable">student</span> = <span class="code-variable">self</span>.<span class="code-keyword">get_student</span>(<span class="code-variable">student_id</span>)
+        <span class="code-keyword">if</span> <span class="code-variable">student</span>:
+            <span class="code-keyword">for</span> <span class="code-variable">key</span>, <span class="code-variable">value</span> <span class="code-keyword">in</span> <span class="code-variable">kwargs</span>.<span class="code-keyword">items</span>():
+                <span class="code-keyword">if</span> <span class="code-variable">key</span> <span class="code-keyword">in</span> <span class="code-variable">student</span>:
+                    <span class="code-variable">student</span>[<span class="code-variable">key</span>] = <span class="code-variable">value</span>
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">delete_student</span>(<span class="code-variable">self</span>, <span class="code-variable">student_id</span>):
+        <span class="code-comment"># 删除学生</span>
+        <span class="code-keyword">if</span> <span class="code-variable">student_id</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-variable">students</span>:
+            <span class="code-keyword">del</span> <span class="code-variable">self</span>.<span class="code-variable">students</span>[<span class="code-variable">student_id</span>]
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">add_score</span>(<span class="code-variable">self</span>, <span class="code-variable">student_id</span>, <span class="code-variable">subject</span>, <span class="code-variable">score</span>):
+        <span class="code-comment"># 添加或更新学生成绩</span>
+        <span class="code-variable">student</span> = <span class="code-variable">self</span>.<span class="code-keyword">get_student</span>(<span class="code-variable">student_id</span>)
+        <span class="code-keyword">if</span> <span class="code-variable">student</span>:
+            <span class="code-variable">student</span>[<span class="code-string">"scores"</span>][<span class="code-variable">subject</span>] = <span class="code-variable">score</span>
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">calculate_average</span>(<span class="code-variable">self</span>, <span class="code-variable">student_id</span>):
+        <span class="code-comment"># 计算学生平均分</span>
+        <span class="code-variable">student</span> = <span class="code-variable">self</span>.<span class="code-keyword">get_student</span>(<span class="code-variable">student_id</span>)
+        <span class="code-keyword">if</span> <span class="code-variable">student</span> <span class="code-keyword">and</span> <span class="code-variable">student</span>[<span class="code-string">"scores"</span>]:
+            <span class="code-keyword">return</span> <span class="code-keyword">sum</span>(<span class="code-variable">student</span>[<span class="code-string">"scores"</span>].<span class="code-keyword">values</span>()) / <span class="code-keyword">len</span>(<span class="code-variable">student</span>[<span class="code-string">"scores"</span>])
+        <span class="code-keyword">return</span> <span class="code-number">0</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_all_students</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 获取所有学生信息</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">list</span>(<span class="code-variable">self</span>.<span class="code-variable">students</span>.<span class="code-keyword">values</span>())
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">search_students</span>(<span class="code-variable">self</span>, <span class="code-variable">name</span>=<span class="code-keyword">None</span>, <span class="code-variable">min_score</span>=<span class="code-keyword">None</span>):
+        <span class="code-comment"># 搜索学生</span>
+        <span class="code-variable">results</span> = []
+        <span class="code-keyword">for</span> <span class="code-variable">student</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-keyword">get_all_students</span>():
+            <span class="code-variable">match</span> = <span class="code-keyword">True</span>
+            
+            <span class="code-keyword">if</span> <span class="code-variable">name</span> <span class="code-keyword">and</span> <span class="code-variable">name</span>.<span class="code-keyword">lower</span>() <span class="code-keyword">not</span> <span class="code-keyword">in</span> <span class="code-variable">student</span>[<span class="code-string">"name"</span>].<span class="code-keyword">lower</span>():
+                <span class="code-variable">match</span> = <span class="code-keyword">False</span>
+            
+            <span class="code-keyword">if</span> <span class="code-variable">min_score</span> <span class="code-keyword">is</span> <span class="code-keyword">not</span> <span class="code-keyword">None</span>:
+                <span class="code-variable">avg</span> = <span class="code-variable">self</span>.<span class="code-keyword">calculate_average</span>(<span class="code-variable">student</span>[<span class="code-string">"id"</span>])
+                <span class="code-keyword">if</span> <span class="code-variable">avg</span> < <span class="code-variable">min_score</span>:
+                    <span class="code-variable">match</span> = <span class="code-keyword">False</span>
+            
+            <span class="code-keyword">if</span> <span class="code-variable">match</span>:
+                <span class="code-variable">results</span>.<span class="code-keyword">append</span>(<span class="code-variable">student</span>)
+        
+        <span class="code-keyword">return</span> <span class="code-variable">results</span>
+
+<span class="code-comment"># 使用示例</span>
+<span class="code-keyword">def</span> <span class="code-keyword">main</span>():
+    <span class="code-comment"># 创建学生管理系统实例</span>
+    <span class="code-variable">system</span> = <span class="code-variable">StudentManagementSystem</span>()
+    
+    <span class="code-comment"># 添加学生</span>
+    <span class="code-variable">system</span>.<span class="code-keyword">add_student</span>(<span class="code-string">"张三"</span>, <span class="code-number">18</span>, {<span class="code-string">"数学"</span>: <span class="code-number">85</span>, <span class="code-string">"语文"</span>: <span class="code-number">90</span>, <span class="code-string">"英语"</span>: <span class="code-number">88</span>})
+    <span class="code-variable">system</span>.<span class="code-keyword">add_student</span>(<span class="code-string">"李四"</span>, <span class="code-number">19</span>, {<span class="code-string">"数学"</span>: <span class="code-number">78</span>, <span class="code-string">"语文"</span>: <span class="code-number">82</span>, <span class="code-string">"英语"</span>: <span class="code-number">95</span>})
+    <span class="code-variable">system</span>.<span class="code-keyword">add_student</span>(<span class="code-string">"王五"</span>, <span class="code-number">18</span>, {<span class="code-string">"数学"</span>: <span class="code-number">92</span>, <span class="code-string">"语文"</span>: <span class="code-number">87</span>, <span class="code-string">"英语"</span>: <span class="code-number">80</span>})
+    
+    <span class="code-comment"># 显示所有学生信息</span>
+    <span class="code-keyword">print</span>(<span class="code-string">"所有学生信息："</span>)
+    <span class="code-keyword">for</span> <span class="code-variable">student</span> <span class="code-keyword">in</span> <span class="code-variable">system</span>.<span class="code-keyword">get_all_students</span>():
+        <span class="code-keyword">print</span>(<span class="code-variable">student</span>)
+    
+    <span class="code-comment"># 添加新成绩</span>
+    <span class="code-variable">system</span>.<span class="code-keyword">add_score</span>(<span class="code-number">1</span>, <span class="code-string">"物理"</span>, <span class="code-number">92</span>)
+    
+    <span class="code-comment"># 计算平均分</span>
+    <span class="code-variable">avg_score</span> = <span class="code-variable">system</span>.<span class="code-keyword">calculate_average</span>(<span class="code-number">1</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">f"学生1的平均分: {</span><span class="code-variable">avg_score</span><span class="code-string">:.2f}</span>")
+    
+    <span class="code-comment"># 更新学生信息</span>
+    <span class="code-variable">system</span>.<span class="code-keyword">update_student</span>(<span class="code-number">2</span>, <span class="code-variable">age</span>=<span class="code-number">20</span>)
+    
+    <span class="code-comment"># 搜索学生</span>
+    <span class="code-variable">search_results</span> = <span class="code-variable">system</span>.<span class="code-keyword">search_students</span>(<span class="code-variable">min_score</span>=<span class="code-number">85</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"平均分85以上的学生："</span>)
+    <span class="code-keyword">for</span> <span class="code-variable">student</span> <span class="code-keyword">in</span> <span class="code-variable">search_results</span>:
+        <span class="code-keyword">print</span>(<span class="code-variable">student</span>[<span class="code-string">"name"</span>])
+    
+    <span class="code-comment"># 删除学生</span>
+    <span class="code-variable">system</span>.<span class="code-keyword">delete_student</span>(<span class="code-number">3</span>)
+
+<span class="code-keyword">if</span> <span class="code-string">"__main__"</span> == <span class="code-variable">__name__</span>:
+    <span class="code-keyword">main</span>()</pre>
+                            </div>
+                            
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例3 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/160/800/450" alt="简单计算器">
+                        </div>
+                        <div class="case-content">
+                            <h3>简单计算器</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">函数</span>
+                                <span class="case-tag">条件判断</span>
+                                <span class="case-tag">循环</span>
+                            </div>
+                            <p>实现一个简单的计算器，可以进行加减乘除四则运算，支持连续计算和退出功能。</p>
+                            
+                            <div class="case-questions">
+                                <p>本案例展示一个简单计算器的实现。</p>
+                            </div>
+                            
+                            <!-- 简单计算器的详细代码示例 -->
+                            <div class="code-block" id="calculator-code" style="display:none;">
+                                <pre><span class="code-comment"># 简单计算器</span>
+<span class="code-keyword">class</span> <span class="code-variable">Calculator</span>:
+    <span class="code-keyword">def</span> <span class="code-keyword">__init__</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 初始化计算器</span>
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> = <span class="code-number">0</span>
+        <span class="code-variable">self</span>.<span class="code-variable">last_operation</span> = <span class="code-keyword">None</span>
+        <span class="code-variable">self</span>.<span class="code-variable">waiting_for_number</span> = <span class="code-keyword">True</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">add</span>(<span class="code-variable">self</span>, <span class="code-variable">num</span>):
+        <span class="code-comment"># 加法运算</span>
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> += <span class="code-variable">num</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">subtract</span>(<span class="code-variable">self</span>, <span class="code-variable">num</span>):
+        <span class="code-comment"># 减法运算</span>
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> -= <span class="code-variable">num</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">multiply</span>(<span class="code-variable">self</span>, <span class="code-variable">num</span>):
+        <span class="code-comment"># 乘法运算</span>
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> *= <span class="code-variable">num</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">divide</span>(<span class="code-variable">self</span>, <span class="code-variable">num</span>):
+        <span class="code-comment"># 除法运算</span>
+        <span class="code-keyword">if</span> <span class="code-variable">num</span> == <span class="code-number">0</span>:
+            <span class="code-keyword">raise</span> <span class="code-keyword">ValueError</span>(<span class="code-string">"除数不能为零！"</span>)
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> /= <span class="code-variable">num</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">clear</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 清除计算器状态</span>
+        <span class="code-variable">self</span>.<span class="code-variable">result</span> = <span class="code-number">0</span>
+        <span class="code-variable">self</span>.<span class="code-variable">last_operation</span> = <span class="code-keyword">None</span>
+        <span class="code-variable">self</span>.<span class="code-variable">waiting_for_number</span> = <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_result</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 获取当前结果</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">result</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">calculate</span>(<span class="code-variable">self</span>, <span class="code-variable">operation</span>, <span class="code-variable">num</span>):
+        <span class="code-comment"># 执行计算操作</span>
+        <span class="code-keyword">if</span> <span class="code-variable">operation</span> == <span class="code-string">'+'</span>:
+            <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-keyword">add</span>(<span class="code-variable">num</span>)
+        <span class="code-keyword">elif</span> <span class="code-variable">operation</span> == <span class="code-string">'-'</span>:
+            <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-keyword">subtract</span>(<span class="code-variable">num</span>)
+        <span class="code-keyword">elif</span> <span class="code-variable">operation</span> == <span class="code-string">'*'</span>:
+            <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-keyword">multiply</span>(<span class="code-variable">num</span>)
+        <span class="code-keyword">elif</span> <span class="code-variable">operation</span> == <span class="code-string">'/'</span>:
+            <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-keyword">divide</span>(<span class="code-variable">num</span>)
+        <span class="code-keyword">else</span>:
+            <span class="code-keyword">raise</span> <span class="code-keyword">ValueError</span>(<span class="code-string">f"不支持的操作: {</span><span class="code-variable">operation</span><span class="code-string">}"</span>)
+
+<span class="code-comment"># 命令行界面的计算器</span>
+<span class="code-keyword">def</span> <span class="code-keyword">calculator_app</span>():
+    <span class="code-variable">calc</span> = <span class="code-variable">Calculator</span>()
+    <span class="code-keyword">print</span>(<span class="code-string">"简易计算器 v1.0"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"输入 'q' 退出，输入 'c' 清除"</span>)
+    
+    <span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+        <span class="code-comment"># 显示当前结果</span>
+        <span class="code-keyword">print</span>(<span class="code-string">f"\n当前结果: {</span><span class="code-variable">calc</span>.<span class="code-keyword">get_result</span>()<span class="code-string">}"</span>)
+        
+        <span class="code-comment"># 获取操作符</span>
+        <span class="code-variable">operation</span> = <span class="code-keyword">input</span>(<span class="code-string">"请输入操作符 (+, -, *, /): "</span>).<span class="code-keyword">strip</span>()
+        
+        <span class="code-keyword">if</span> <span class="code-variable">operation</span> == <span class="code-string">'q'</span>:
+            <span class="code-keyword">break</span>
+        <span class="code-keyword">elif</span> <span class="code-variable">operation</span> == <span class="code-string">'c'</span>:
+            <span class="code-variable">calc</span>.<span class="code-keyword">clear</span>()
+            <span class="code-keyword">continue</span>
+        
+        <span class="code-keyword">if</span> <span class="code-variable">operation</span> <span class="code-keyword">not</span> <span class="code-keyword">in</span> [<span class="code-string">'+'</span>, <span class="code-string">'-'</span>, <span class="code-string">'*'</span>, <span class="code-string">'/'</span>]:
+            <span class="code-keyword">print</span>(<span class="code-string">"无效的操作符，请重新输入！"</span>)
+            <span class="code-keyword">continue</span>
+        
+        <span class="code-comment"># 获取数字</span>
+        <span class="code-keyword">try</span>:
+            <span class="code-variable">num</span> = <span class="code-keyword">float</span>(<span class="code-keyword">input</span>(<span class="code-string">"请输入数字: "</span>).<span class="code-keyword">strip</span>())
+        <span class="code-keyword">except</span> <span class="code-keyword">ValueError</span>:
+            <span class="code-keyword">print</span>(<span class="code-string">"无效的数字，请重新输入！"</span>)
+            <span class="code-keyword">continue</span>
+        
+        <span class="code-comment"># 执行计算</span>
+        <span class="code-keyword">try</span>:
+            <span class="code-variable">calc</span>.<span class="code-keyword">calculate</span>(<span class="code-variable">operation</span>, <span class="code-variable">num</span>)
+        <span class="code-keyword">except</span> <span class="code-keyword">ValueError</span> <span class="code-keyword">as</span> <span class="code-variable">e</span>:
+            <span class="code-keyword">print</span>(<span class="code-variable">e</span>)
+
+<span class="code-comment"># 使用示例 - 程序式调用</span>
+<span class="code-keyword">def</span> <span class="code-keyword">programmatic_example</span>():
+    <span class="code-variable">calc</span> = <span class="code-variable">Calculator</span>()
+    
+    <span class="code-comment"># 执行一系列计算</span>
+    <span class="code-variable">calc</span>.<span class="code-keyword">add</span>(<span class="code-number">10</span>)        <span class="code-comment"># 10</span>
+    <span class="code-variable">calc</span>.<span class="code-keyword">multiply</span>(<span class="code-number">2</span>)     <span class="code-comment"># 20</span>
+    <span class="code-variable">calc</span>.<span class="code-keyword">subtract</span>(<span class="code-number">5</span>)    <span class="code-comment"># 15</span>
+    <span class="code-variable">calc</span>.<span class="code-keyword">divide</span>(<span class="code-number">3</span>)      <span class="code-comment"># 5</span>
+    
+    <span class="code-keyword">print</span>(<span class="code-string">f"计算结果: {</span><span class="code-variable">calc</span>.<span class="code-keyword">get_result</span>()<span class="code-string">}"</span>)  <span class="code-comment"># 输出: 5.0</span>
+    
+    <span class="code-comment"># 使用calculate方法</span>
+    <span class="code-variable">calc</span>.<span class="code-keyword">clear</span>()
+    <span class="code-variable">calc</span>.<span class="code-keyword">calculate</span>(<span class="code-string">'+'</span>, <span class="code-number">100</span>)
+    <span class="code-variable">calc</span>.<span class="code-keyword">calculate</span>(<span class="code-string">'/'</span>, <span class="code-number">4</span>)
+    
+    <span class="code-keyword">print</span>(<span class="code-string">f"新的计算结果: {</span><span class="code-variable">calc</span>.<span class="code-keyword">get_result</span>()<span class="code-string">}"</span>)  <span class="code-comment"># 输出: 25.0</span>
+
+<span class="code-comment"># 运行计算器应用</span>
+<span class="code-keyword">if</span> <span class="code-string">"__main__"</span> == <span class="code-variable">__name__</span>:
+    <span class="code-comment"># 可以选择运行命令行界面</span>
+    <span class="code-comment"># calculator_app()</span>
+    
+    <span class="code-comment"># 或者运行程序式示例</span>
+    <span class="code-keyword">programmatic_example</span>()
+</pre>
+                            </div>
+                            
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例4 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/119/800/450" alt="待办事项列表">
+                        </div>
+                        <div class="case-content">
+                            <h3>待办事项列表</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">文件操作</span>
+                                <span class="case-tag">列表</span>
+                                <span class="case-tag">函数</span>
+                            </div>
+                            <p>创建一个待办事项管理程序，可以添加、查看、标记完成和删除待办事项，并将数据保存到文件中。</p>
+                            
+                            <!-- 待办事项列表的问题描述 -->
+                            <div class="case-questions">
+                                <p>本案例展示一个待办事项列表管理系统的实现。</p>
+                            </div>
+                            
+                            <!-- 待办事项列表的详细代码示例 -->
+                            <div class="code-block" id="todo-list-code" style="display:none;">
+                                <pre><span class="code-comment"># 待办事项列表管理系统</span>
+<span class="code-keyword">import</span> <span class="code-variable">json</span>
+<span class="code-keyword">import</span> <span class="code-variable">os</span>
+<span class="code-keyword">import</span> <span class="code-variable">datetime</span>
+
+<span class="code-keyword">class</span> <span class="code-variable">TodoItem</span>:
+    <span class="code-keyword">def</span> <span class="code-keyword">__init__</span>(<span class="code-variable">self</span>, <span class="code-variable">title</span>, <span class="code-variable">description</span>=<span class="code-string">""</span>, <span class="code-variable">due_date</span>=<span class="code-keyword">None</span>, <span class="code-variable">completed</span>=<span class="code-keyword">False</span>, <span class="code-variable">todo_id</span>=<span class="code-keyword">None</span>):
+        <span class="code-variable">self</span>.<span class="code-variable">id</span> = <span class="code-variable">todo_id</span> <span class="code-keyword">or</span> <span class="code-variable">datetime</span>.<span class="code-variable">datetime</span>.<span class="code-keyword">now</span>().<span class="code-keyword">timestamp</span>()
+        <span class="code-variable">self</span>.<span class="code-variable">title</span> = <span class="code-variable">title</span>
+        <span class="code-variable">self</span>.<span class="code-variable">description</span> = <span class="code-variable">description</span>
+        <span class="code-variable">self</span>.<span class="code-variable">due_date</span> = <span class="code-variable">due_date</span>
+        <span class="code-variable">self</span>.<span class="code-variable">completed</span> = <span class="code-variable">completed</span>
+        <span class="code-variable">self</span>.<span class="code-variable">created_at</span> = <span class="code-variable">datetime</span>.<span class="code-variable">datetime</span>.<span class="code-keyword">now</span>().<span class="code-keyword">strftime</span>(<span class="code-string">"%Y-%m-%d %H:%M:%S"</span>)
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">to_dict</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 转换为字典格式，用于序列化</span>
+        <span class="code-keyword">return</span> {
+            <span class="code-string">"id"</span>: <span class="code-variable">self</span>.<span class="code-variable">id</span>,
+            <span class="code-string">"title"</span>: <span class="code-variable">self</span>.<span class="code-variable">title</span>,
+            <span class="code-string">"description"</span>: <span class="code-variable">self</span>.<span class="code-variable">description</span>,
+            <span class="code-string">"due_date"</span>: <span class="code-variable">self</span>.<span class="code-variable">due_date</span>,
+            <span class="code-string">"completed"</span>: <span class="code-variable">self</span>.<span class="code-variable">completed</span>,
+            <span class="code-string">"created_at"</span>: <span class="code-variable">self</span>.<span class="code-variable">created_at</span>
+        }
+    
+    <span class="code-keyword">@classmethod</span>
+    <span class="code-keyword">def</span> <span class="code-keyword">from_dict</span>(<span class="code-variable">cls</span>, <span class="code-variable">data</span>):
+        <span class="code-comment"># 从字典创建对象，用于反序列化</span>
+        <span class="code-keyword">return</span> <span class="code-variable">cls</span>(
+            <span class="code-variable">data</span>[<span class="code-string">"title"</span>],
+            <span class="code-variable">data</span>.get(<span class="code-string">"description"</span>, <span class="code-string">""</span>),
+            <span class="code-variable">data</span>.get(<span class="code-string">"due_date"</span>),
+            <span class="code-variable">data</span>.get(<span class="code-string">"completed"</span>, <span class="code-keyword">False</span>),
+            <span class="code-variable">data</span>[<span class="code-string">"id"</span>]
+        )
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">mark_completed</span>(<span class="code-variable">self</span>, <span class="code-variable">completed</span>=<span class="code-keyword">True</span>):
+        <span class="code-comment"># 标记待办事项状态</span>
+        <span class="code-variable">self</span>.<span class="code-variable">completed</span> = <span class="code-variable">completed</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">__str__</span>(<span class="code-variable">self</span>):
+        <span class="code-variable">status</span> = <span class="code-string">"✓"</span> <span class="code-keyword">if</span> <span class="code-variable">self</span>.<span class="code-variable">completed</span> <span class="code-keyword">else</span> <span class="code-string">"✗"</span>
+        <span class="code-variable">due_info</span> = <span class="code-string">f" (截止: {</span><span class="code-variable">self</span>.<span class="code-variable">due_date</span><span class="code-string">})"</span> <span class="code-keyword">if</span> <span class="code-variable">self</span>.<span class="code-variable">due_date</span> <span class="code-keyword">else</span> <span class="code-string">""</span>
+        <span class="code-keyword">return</span> <span class="code-string">f"[{</span><span class="code-variable">status</span><span class="code-string">}] {</span><span class="code-variable">self</span>.<span class="code-variable">title</span><span class="code-string">}{</span><span class="code-variable">due_info</span><span class="code-string">\n  {</span><span class="code-variable">self</span>.<span class="code-variable">description</span><span class="code-string">}"</span>
+
+<span class="code-keyword">class</span> <span class="code-variable">TodoManager</span>:
+    <span class="code-keyword">def</span> <span class="code-keyword">__init__</span>(<span class="code-variable">self</span>, <span class="code-variable">filename</span>=<span class="code-string">"todos.json"</span>):
+        <span class="code-variable">self</span>.<span class="code-variable">filename</span> = <span class="code-variable">filename</span>
+        <span class="code-variable">self</span>.<span class="code-variable">todos</span> = <span class="code-variable">self</span>.<span class="code-keyword">load_todos</span>()
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">load_todos</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 从文件加载待办事项</span>
+        <span class="code-keyword">if</span> <span class="code-variable">os</span>.<span class="code-keyword">path</span>.<span class="code-keyword">exists</span>(<span class="code-variable">self</span>.<span class="code-variable">filename</span>):
+            <span class="code-keyword">try</span>:
+                <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-variable">self</span>.<span class="code-variable">filename</span>, <span class="code-string">'r'</span>, <span class="code-variable">encoding</span>=<span class="code-string">'utf-8'</span>) <span class="code-keyword">as</span> <span class="code-variable">f</span>:
+                    <span class="code-variable">data</span> = <span class="code-variable">json</span>.<span class="code-keyword">load</span>(<span class="code-variable">f</span>)
+                    <span class="code-keyword">return</span> [<span class="code-variable">TodoItem</span>.<span class="code-keyword">from_dict</span>(<span class="code-variable">item</span>) <span class="code-keyword">for</span> <span class="code-variable">item</span> <span class="code-keyword">in</span> <span class="code-variable">data</span>]
+            <span class="code-keyword">except</span> <span class="code-variable">Exception</span> <span class="code-keyword">as</span> <span class="code-variable">e</span>:
+                <span class="code-keyword">print</span>(<span class="code-string">f"加载待办事项失败: {</span><span class="code-variable">e</span><span class="code-string">}"</span>)
+        <span class="code-keyword">return</span> []
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">save_todos</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 保存待办事项到文件</span>
+        <span class="code-keyword">try</span>:
+            <span class="code-variable">data</span> = [<span class="code-variable">todo</span>.<span class="code-keyword">to_dict</span>() <span class="code-keyword">for</span> <span class="code-variable">todo</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-variable">todos</span>]
+            <span class="code-keyword">with</span> <span class="code-keyword">open</span>(<span class="code-variable">self</span>.<span class="code-variable">filename</span>, <span class="code-string">'w'</span>, <span class="code-variable">encoding</span>=<span class="code-string">'utf-8'</span>) <span class="code-keyword">as</span> <span class="code-variable">f</span>:
+                <span class="code-variable">json</span>.<span class="code-keyword">dump</span>(<span class="code-variable">data</span>, <span class="code-variable">f</span>, <span class="code-variable">ensure_ascii</span>=<span class="code-keyword">False</span>, <span class="code-variable">indent</span>=<span class="code-number">2</span>)
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">except</span> <span class="code-variable">Exception</span> <span class="code-keyword">as</span> <span class="code-variable">e</span>:
+            <span class="code-keyword">print</span>(<span class="code-string">f"保存待办事项失败: {</span><span class="code-variable">e</span><span class="code-string">}"</span>)
+            <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">add_todo</span>(<span class="code-variable">self</span>, <span class="code-variable">title</span>, <span class="code-variable">description</span>=<span class="code-string">""</span>, <span class="code-variable">due_date</span>=<span class="code-keyword">None</span>):
+        <span class="code-comment"># 添加新的待办事项</span>
+        <span class="code-variable">todo</span> = <span class="code-variable">TodoItem</span>(<span class="code-variable">title</span>, <span class="code-variable">description</span>, <span class="code-variable">due_date</span>)
+        <span class="code-variable">self</span>.<span class="code-variable">todos</span>.<span class="code-keyword">append</span>(<span class="code-variable">todo</span>)
+        <span class="code-variable">self</span>.<span class="code-keyword">save_todos</span>()
+        <span class="code-keyword">return</span> <span class="code-variable">todo</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_all_todos</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 获取所有待办事项</span>
+        <span class="code-keyword">return</span> <span class="code-variable">self</span>.<span class="code-variable">todos</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_todo_by_id</span>(<span class="code-variable">self</span>, <span class="code-variable">todo_id</span>):
+        <span class="code-comment"># 根据ID获取待办事项</span>
+        <span class="code-keyword">for</span> <span class="code-variable">todo</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-variable">todos</span>:
+            <span class="code-keyword">if</span> <span class="code-variable">todo</span>.<span class="code-variable">id</span> == <span class="code-variable">todo_id</span>:
+                <span class="code-keyword">return</span> <span class="code-variable">todo</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">None</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">mark_todo_completed</span>(<span class="code-variable">self</span>, <span class="code-variable">todo_id</span>, <span class="code-variable">completed</span>=<span class="code-keyword">True</span>):
+        <span class="code-comment"># 标记待办事项为已完成/未完成</span>
+        <span class="code-variable">todo</span> = <span class="code-variable">self</span>.<span class="code-keyword">get_todo_by_id</span>(<span class="code-variable">todo_id</span>)
+        <span class="code-keyword">if</span> <span class="code-variable">todo</span>:
+            <span class="code-variable">todo</span>.<span class="code-keyword">mark_completed</span>(<span class="code-variable">completed</span>)
+            <span class="code-variable">self</span>.<span class="code-keyword">save_todos</span>()
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">delete_todo</span>(<span class="code-variable">self</span>, <span class="code-variable">todo_id</span>):
+        <span class="code-comment"># 删除待办事项</span>
+        <span class="code-variable">todo</span> = <span class="code-variable">self</span>.<span class="code-keyword">get_todo_by_id</span>(<span class="code-variable">todo_id</span>)
+        <span class="code-keyword">if</span> <span class="code-variable">todo</span>:
+            <span class="code-variable">self</span>.<span class="code-variable">todos</span>.<span class="code-keyword">remove</span>(<span class="code-variable">todo</span>)
+            <span class="code-variable">self</span>.<span class="code-keyword">save_todos</span>()
+            <span class="code-keyword">return</span> <span class="code-keyword">True</span>
+        <span class="code-keyword">return</span> <span class="code-keyword">False</span>
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_pending_todos</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 获取所有未完成的待办事项</span>
+        <span class="code-keyword">return</span> [<span class="code-variable">todo</span> <span class="code-keyword">for</span> <span class="code-variable">todo</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-variable">todos</span> <span class="code-keyword">if</span> <span class="code-keyword">not</span> <span class="code-variable">todo</span>.<span class="code-variable">completed</span>]
+    
+    <span class="code-keyword">def</span> <span class="code-keyword">get_completed_todos</span>(<span class="code-variable">self</span>):
+        <span class="code-comment"># 获取所有已完成的待办事项</span>
+        <span class="code-keyword">return</span> [<span class="code-variable">todo</span> <span class="code-keyword">for</span> <span class="code-variable">todo</span> <span class="code-keyword">in</span> <span class="code-variable">self</span>.<span class="code-variable">todos</span> <span class="code-keyword">if</span> <span class="code-variable">todo</span>.<span class="code-variable">completed</span>]
+
+<span class="code-comment"># 命令行界面函数</span>
+<span class="code-keyword">def</span> <span class="code-keyword">display_menu</span>():
+    <span class="code-keyword">print</span>(<span class="code-string">"\n===== 待办事项管理系统 ====="</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"1. 添加待办事项"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"2. 查看所有待办事项"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"3. 查看未完成待办事项"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"4. 查看已完成待办事项"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"5. 标记待办事项为已完成"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"6. 删除待办事项"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"0. 退出系统"</span>)
+    <span class="code-keyword">print</span>(<span class="code-string">"=========================="</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">display_todos</span>(<span class="code-variable">todos</span>):
+    <span class="code-keyword">if</span> <span class="code-keyword">not</span> <span class="code-variable">todos</span>:
+        <span class="code-keyword">print</span>(<span class="code-string">"没有待办事项。"</span>)
+        <span class="code-keyword">return</span>
+    
+    <span class="code-keyword">print</span>(<span class="code-string">"\n--- 待办事项列表 ---"</span>)
+    <span class="code-keyword">for</span> <span class="code-variable">i</span>, <span class="code-variable">todo</span> <span class="code-keyword">in</span> <span class="code-keyword">enumerate</span>(<span class="code-variable">todos</span>, <span class="code-number">1</span>):
+        <span class="code-keyword">print</span>(<span class="code-string">f"\n{</span><span class="code-variable">i</span><span class="code-string">. </span>")
+        <span class="code-keyword">print</span>(<span class="code-variable">todo</span>)
+        <span class="code-keyword">print</span>(<span class="code-string">f"  ID: {</span><span class="code-variable">todo</span>.<span class="code-variable">id</span><span class="code-string">}"</span>)
+        <span class="code-keyword">print</span>(<span class="code-string">f"  创建时间: {</span><span class="code-variable">todo</span>.<span class="code-variable">created_at</span><span class="code-string">}"</span>)
+
+<span class="code-keyword">def</span> <span class="code-keyword">todo_app</span>():
+    <span class="code-variable">manager</span> = <span class="code-variable">TodoManager</span>()
+    
+    <span class="code-keyword">while</span> <span class="code-keyword">True</span>:
+        <span class="code-variable">display_menu</span>()
+        <span class="code-variable">choice</span> = <span class="code-keyword">input</span>(<span class="code-string">"请输入您的选择: "</span>)
+        
+        <span class="code-keyword">if</span> <span class="code-variable">choice</span> == <span class="code-string">"0"</span>:
+            <span class="code-keyword">print</span>(<span class="code-string">"谢谢使用，再见！"</span>)
+            <span class="code-keyword">break</span>
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"1"</span>:
+            <span class="code-variable">title</span> = <span class="code-keyword">input</span>(<span class="code-string">"请输入待办事项标题: "</span>)
+            <span class="code-variable">description</span> = <span class="code-keyword">input</span>(<span class="code-string">"请输入待办事项描述 (可选): "</span>)
+            <span class="code-variable">due_date_str</span> = <span class="code-keyword">input</span>(<span class="code-string">"请输入截止日期 (YYYY-MM-DD，可选): "</span>)
+            
+            <span class="code-variable">due_date</span> = <span class="code-variable">due_date_str</span> <span class="code-keyword">if</span> <span class="code-variable">due_date_str</span> <span class="code-keyword">else</span> <span class="code-keyword">None</span>
+            <span class="code-variable">manager</span>.<span class="code-keyword">add_todo</span>(<span class="code-variable">title</span>, <span class="code-variable">description</span>, <span class="code-variable">due_date</span>)
+            <span class="code-keyword">print</span>(<span class="code-string">"待办事项添加成功！"</span>)
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"2"</span>:
+            <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>())
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"3"</span>:
+            <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_pending_todos</span>())
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"4"</span>:
+            <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_completed_todos</span>())
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"5"</span>:
+            <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>())
+            <span class="code-keyword">try</span>:
+                <span class="code-variable">index</span> = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"请输入要标记为已完成的待办事项编号: "</span>)) - <span class="code-number">1</span>
+                <span class="code-variable">todos</span> = <span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>()
+                <span class="code-keyword">if</span> <span class="code-number">0</span> <= <span class="code-variable">index</span> < <span class="code-keyword">len</span>(<span class="code-variable">todos</span>):
+                    <span class="code-variable">manager</span>.<span class="code-keyword">mark_todo_completed</span>(<span class="code-variable">todos</span>[<span class="code-variable">index</span>].<span class="code-variable">id</span>)
+                    <span class="code-keyword">print</span>(<span class="code-string">"待办事项已标记为已完成！"</span>)
+                <span class="code-keyword">else</span>:
+                    <span class="code-keyword">print</span>(<span class="code-string">"无效的编号！"</span>)
+            <span class="code-keyword">except</span> <span class="code-keyword">ValueError</span>:
+                <span class="code-keyword">print</span>(<span class="code-string">"请输入有效的数字！"</span>)
+        
+        <span class="code-keyword">elif</span> <span class="code-variable">choice</span> == <span class="code-string">"6"</span>:
+            <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>())
+            <span class="code-keyword">try</span>:
+                <span class="code-variable">index</span> = <span class="code-keyword">int</span>(<span class="code-keyword">input</span>(<span class="code-string">"请输入要删除的待办事项编号: "</span>)) - <span class="code-number">1</span>
+                <span class="code-variable">todos</span> = <span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>()
+                <span class="code-keyword">if</span> <span class="code-number">0</span> <= <span class="code-variable">index</span> < <span class="code-keyword">len</span>(<span class="code-variable">todos</span>):
+                    <span class="code-variable">manager</span>.<span class="code-keyword">delete_todo</span>(<span class="code-variable">todos</span>[<span class="code-variable">index</span>].<span class="code-variable">id</span>)
+                    <span class="code-keyword">print</span>(<span class="code-string">"待办事项已删除！"</span>)
+                <span class="code-keyword">else</span>:
+                    <span class="code-keyword">print</span>(<span class="code-string">"无效的编号！"</span>)
+            <span class="code-keyword">except</span> <span class="code-keyword">ValueError</span>:
+                <span class="code-keyword">print</span>(<span class="code-string">"请输入有效的数字！"</span>)
+        
+        <span class="code-keyword">else</span>:
+            <span class="code-keyword">print</span>(<span class="code-string">"无效的选择，请重新输入！"</span>)
+
+<span class="code-comment"># 使用示例</span>
+<span class="code-keyword">def</span> <span class="code-keyword">programmatic_example</span>():
+    <span class="code-variable">manager</span> = <span class="code-variable">TodoManager</span>()
+    
+    <span class="code-comment"># 添加几个待办事项</span>
+    <span class="code-variable">manager</span>.<span class="code-keyword">add_todo</span>(<span class="code-string">"学习Python编程"</span>, <span class="code-string">"完成今日的学习任务"</span>, <span class="code-string">"2023-12-31"</span>)
+    <span class="code-variable">manager</span>.<span class="code-keyword">add_todo</span>(<span class="code-string">"购买生活用品"</span>, <span class="code-string">"牛奶、鸡蛋、面包"</span>)
+    <span class="code-variable">manager</span>.<span class="code-keyword">add_todo</span>(<span class="code-string">"锻炼身体"</span>, <span class="code-string">"跑步30分钟"</span>, <span class="code-string">"2023-12-25"</span>)
+    
+    <span class="code-comment"># 显示所有待办事项</span>
+    <span class="code-keyword">print</span>(<span class="code-string">"所有待办事项："</span>)
+    <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>())
+    
+    <span class="code-comment"># 标记第一个待办事项为已完成</span>
+    <span class="code-variable">todos</span> = <span class="code-variable">manager</span>.<span class="code-keyword">get_all_todos</span>()
+    <span class="code-keyword">if</span> <span class="code-variable">todos</span>:
+        <span class="code-variable">manager</span>.<span class="code-keyword">mark_todo_completed</span>(<span class="code-variable">todos</span>[<span class="code-number">0</span>].<span class="code-variable">id</span>)
+    
+    <span class="code-comment"># 显示未完成的待办事项</span>
+    <span class="code-keyword">print</span>(<span class="code-string">"\n未完成的待办事项："</span>)
+    <span class="code-variable">display_todos</span>(<span class="code-variable">manager</span>.<span class="code-keyword">get_pending_todos</span>())
+
+<span class="code-keyword">if</span> <span class="code-string">"__main__"</span> == <span class="code-variable">__name__</span>:
+    <span class="code-comment"># 可以选择运行命令行界面</span>
+    <span class="code-comment"># todo_app()</span>
+    
+    <span class="code-comment"># 或者运行程序式示例</span>
+    <span class="code-keyword">programmatic_example</span>()
+</pre>
+                            </div>
+                            
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例5 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/175/800/450" alt="简易爬虫">
+                        </div>
+                        <div class="case-content">
+                            <h3>简易爬虫</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">requests</span>
+                                <span class="case-tag">BeautifulSoup</span>
+                                <span class="case-tag">模块</span>
+                            </div>
+                            <p>使用Python的requests和BeautifulSoup库创建一个简单的网页爬虫，可以抓取网页内容并提取信息。</p>
+                            
+                            <!-- 简易爬虫的问题描述 -->
+                            <div class="case-questions">
+                                <p>本案例展示如何使用Python创建一个简单的网页爬虫。</p>
+                            </div>
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 案例6 -->
+                    <div class="case-card">
+                        <div class="case-image">
+                            <img src="https://picsum.photos/id/1084/800/450" alt="数据可视化">
+                        </div>
+                        <div class="case-content">
+                            <h3>数据可视化</h3>
+                            <div class="case-tags">
+                                <span class="case-tag">matplotlib</span>
+                                <span class="case-tag">numpy</span>
+                                <span class="case-tag">图表</span>
+                            </div>
+                            <p>使用matplotlib和numpy库创建各种数据可视化图表，如折线图、柱状图、饼图等。</p>
+                            
+                            <!-- 数据可视化的问题描述 -->
+                            <div class="case-questions">
+                                <p>本案例展示如何使用Python进行数据可视化。</p>
+                            </div>
+                            <div class="case-actions">
+                                <a href="practice.html" class="btn btn-outline">
+                                    <i class="fas fa-code"></i>
+                                    在线练习
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>关于我们</h4>
+                <p>Python编程入门教育网站致力于为初学者提供高质量的Python学习资源和实践指导。</p>
+                <p>让编程变得简单有趣！</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>学习资源</h4>
+                <ul class="footer-links">
+                    <li><a href="tutorial.html"><i class="fas fa-book"></i> Python教程</a></li>
+                    <li><a href="practice.html"><i class="fas fa-code"></i> 在线练习</a></li>
+                    <li><a href="download.html"><i class="fas fa-download"></i> 资料下载</a></li>
+                    <li><a href="qa.html"><i class="fas fa-question-circle"></i> 常见问题</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>联系我们</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-envelope"></i> contact@pythonedu.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                    <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Python编程入门教育网站. 保留所有权利.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.75rem 2rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            } else {
+                navbar.style.padding = '1rem 2rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // 汉堡菜单交互
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // 切换汉堡菜单图标
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 折叠面板交互
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const accordionItem = header.parentElement;
+                
+                // 切换当前项的展开状态
+                accordionItem.classList.toggle('active');
+                
+                // 关闭其他展开的项
+                const otherItems = document.querySelectorAll('.accordion-item.active');
+                otherItems.forEach(item => {
+                    if (item !== accordionItem) {
+                        item.classList.remove('active');
+                    }
+                });
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        duration: 400
+                    });
+                    
+                    // 关闭移动菜单（如果打开）
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const icon = hamburger.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // 案例代码查看功能（示例）
+        const codeButtons = document.querySelectorAll('.btn-primary');
+        codeButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const caseCard = button.closest('.case-card');
+                const caseTitle = caseCard.querySelector('h3').textContent;
+                
+                // 在实际应用中，这里可以打开代码查看模态框
+                alert(`将显示"${caseTitle}"的完整代码实现`);
+            });
+        });
+        
+        // 添加学习路径步骤的高亮样式
+        const style = document.createElement('style');
+        style.textContent = `
+            .path-step {
+                cursor: pointer;
+                transition: all 0.3s ease;
+                border: 2px solid transparent;
+            }
+            
+            .path-step:hover {
+                transform: translateX(5px);
+                background-color: #f0f7ff !important;
+            }
+            
+            .path-step.highlighted {
+                background-color: #e3f2fd !important;
+                border-color: #2196F3;
+                box-shadow: 0 2px 8px rgba(33, 150, 243, 0.2);
+            }
+            
+            .path-step.highlighted .step-number {
+                background-color: #1976D2 !important;
+                transform: scale(1.1);
+            }
+            
+            .path-step.highlighted .step-content h4 {
+                color: #1976D2 !important;
+                font-weight: bold;
+            }
+            
+            /* 隐藏的章节样式 */
+            .hidden-step {
+                display: none;
+            }
+            
+            /* 展开/收起按钮样式 */
+            .path-toggle {
+                cursor: pointer;
+                margin-left: 10px;
+                transition: transform 0.3s ease;
+            }
+            
+            .path-toggle.expanded {
+                transform: rotate(180deg);
+            }
+            
+            .path-toggle-btn {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .path-toggle-btn .btn {
+                min-width: 200px;
+            }
+            
+            .path-header {
+                cursor: pointer;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Python学习路径点击交互功能
+        const pathSteps = document.querySelectorAll('.path-step');
+        const expandAllBtn = document.getElementById('expandAllBtn');
+        const pathToggle = document.getElementById('pathToggle');
+        
+        // 展开/收起所有章节的功能
+        function togglePathSteps() {
+            const hiddenSteps = document.querySelectorAll('.hidden-step');
+            const isExpanded = hiddenSteps[0].style.display === 'flex' || hiddenSteps[0].style.display === '';
+            
+            if (isExpanded) {
+                // 收起章节
+                hiddenSteps.forEach(step => step.style.display = 'none');
+                expandAllBtn.querySelector('a').innerHTML = '<i class="fas fa-plus"></i> 显示全部12个章节';
+                pathToggle.classList.remove('expanded');
+            } else {
+                // 展开章节
+                hiddenSteps.forEach(step => step.style.display = 'flex');
+                expandAllBtn.querySelector('a').innerHTML = '<i class="fas fa-minus"></i> 收起额外章节';
+                pathToggle.classList.add('expanded');
+            }
+        }
+        
+        // 点击按钮展开/收起
+        if (expandAllBtn) {
+            expandAllBtn.addEventListener('click', togglePathSteps);
+        }
+        
+        // 点击标题也可以展开/收起
+        const pathHeader = document.getElementById('pathHeader');
+        if (pathHeader) {
+            pathHeader.addEventListener('click', function(e) {
+                // 避免点击进度条时也触发收起
+                if (!e.target.closest('.path-progress')) {
+                    togglePathSteps();
+                }
+            });
+        }
+        
+        // 点击箭头图标也可以展开/收起
+        if (pathToggle) {
+            pathToggle.addEventListener('click', togglePathSteps);
+        }
+        
+        // 为每个步骤添加点击交互
+        pathSteps.forEach(step => {
+            // 确保有点击指针样式
+            step.style.cursor = 'pointer';
+            
+            step.addEventListener('click', () => {
+                const stepNumber = step.querySelector('.step-number').textContent;
+                const stepTitle = step.querySelector('h4').textContent;
+                const stepStatus = step.querySelector('p').textContent;
+                
+                // 构建详细信息
+                let details = `学习步骤 ${stepNumber}: ${stepTitle}\n`;
+                details += `状态: ${stepStatus}\n\n`;
+                details += `总进度: 3/12 章节 (25%)\n\n`;
+                
+                // 根据状态添加不同的提示
+                if (stepStatus === '已完成') {
+                    details += '✓ 您已成功掌握本章节内容！';
+                } else if (stepStatus === '当前学习') {
+                    details += '🔍 这是您当前正在学习的章节，继续加油！';
+                } else {
+                    details += '📚 点击"开始学习"按钮进入下一章节';
+                }
+                
+                // 显示步骤详细信息
+                alert(details);
+                
+                // 高亮显示当前选中的步骤
+                pathSteps.forEach(s => s.classList.remove('highlighted'));
+                step.classList.add('highlighted');
+            });
+        });
     </script>
 </body>
-</html>
+</html><span

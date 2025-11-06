@@ -1,0 +1,7 @@
+# Python书单推荐
+
+1. Python编程：从入门到实践
+2. 流畅的Python
+3. Python Cookbook
+4. 利用Python进行数据分析
+5. Python机器学习

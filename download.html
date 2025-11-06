@@ -4,86 +4,811 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>资料下载 - Python学习资源</title>
+    <!-- 导入Inter字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- 导入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        nav { background: #2c3e50; padding: 1rem; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; }
-        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .resource-card { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; display: flex; justify-content: space-between; align-items: center; transition: box-shadow 0.3s; }
-        .resource-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .resource-info h3 { color: #2c3e50; margin-bottom: 0.5rem; }
-        .resource-info p { color: #7f8c8d; }
-        .download-btn { background: #e67e22; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; text-decoration: none; }
-        .download-btn:hover { background: #d35400; }
-        .resource-category { margin: 2rem 0; }
-        .resource-category h2 { border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1rem; }
+        :root {
+            /* 颜色系统 */
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #a855f7;
+            --text-dark: #1e293b;
+            --text-secondary: #64748b;
+            --bg-light: #f1f5f9;
+            --white: #ffffff;
+            
+            /* 间距系统 */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* 圆角 */
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --button-border-radius: 8px;
+            
+            /* 过渡效果 */
+            --transition: all 0.3s ease;
+            
+            /* 阴影 */
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 10px 25px -5px rgba(99, 102, 241, 0.08);
+            --shadow-lg: 0 20px 25px -5px rgba(99, 102, 241, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar.scrolled {
+            background-color: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .navbar-container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+        
+        .logo i {
+            font-size: 1.75rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            padding: 0.5rem 0;
+            position: relative;
+            text-decoration: none;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: var(--button-border-radius);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+        }
+        
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+        
+        /* 主要内容样式 */
+        .container {
+            max-width: 1280px;
+            margin: 8rem auto 3rem;
+            padding: 0 var(--spacing-md);
+        }
+        
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .resource-category {
+            margin: var(--spacing-xl) 0;
+        }
+        
+        .resource-category h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 3px solid var(--primary);
+            display: inline-block;
+        }
+        
+        /* 资源卡片网格 */
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        
+        /* 资源卡片样式 */
+        .resource-card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .resource-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            border-radius: var(--radius-md) var(--radius-md) 0 0;
+        }
+        
+        .resource-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .resource-card:hover .resource-image img {
+            transform: scale(1.03);
+        }
+        
+        .resource-content {
+            padding: var(--spacing-md);
+        }
+        
+        .resource-content h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .resource-content p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-md);
+            line-height: 1.6;
+        }
+        
+        .download-btn {
+            display: inline-block;
+            padding: var(--spacing-sm) var(--spacing-lg);
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .download-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            background: linear-gradient(45deg, var(--primary-dark), var(--secondary-color));
+            box-shadow: 0 4px 12px rgba(168, 85, 247, 0.3);
+        }
+        
+        .download-btn:active {
+            transform: translateY(0) scale(0.98);
+            background: linear-gradient(45deg, var(--primary-light), var(--secondary-color));
+        }
+        
+        /* 按钮样式 */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .resource-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                flex-direction: column;
+                padding: var(--spacing-md);
+                box-shadow: var(--shadow-md);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                margin-top: 6rem;
+            }
+        }
     </style>
 </head>
 <body>
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">首页（课程大纲）</a ></li>
-            <li><a href="tutorial.html">教程详情</a ></li>
-            <li><a href="practice.html">在线练习</a ></li>
-            <li><a href="qa.html">常见问答</a ></li>
-            <li><a href="download.html">资料下载</a ></li>
-        </ul>
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>Python学习平台</span>
+            </a>
+            
+            <div id="navLinks" class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="tutorial.html" class="nav-link">教程详情</a>
+                <a href="practice.html" class="nav-link">在线练习</a>
+                <a href="qa.html" class="nav-link">常见问答</a>
+                <a href="download.html" class="nav-link active">资料下载</a>
+                <button id="registerButton" class="btn-primary">
+                    <i class="fas fa-user-plus"></i>
+                    注册
+                </button>
+            </div>
+            
+            <button id="hamburger" class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
 
     <div class="container">
         <h1>Python学习资源下载中心</h1>
-        <p>包含课件、代码源码、学习书单等资源，点击按钮即可下载</p >
+        <p class="subtitle">精选优质学习资料，助力你的Python编程之旅</p>
 
         <!-- 课件类资源 -->
         <div class="resource-category">
-            <h2>一、课程课件</h2>
-            <div class="resource-card">
-                <div class="resource-info">
-                    <h3>Python语法精讲PPT（完整版）</h3>
-                    <p>包含变量、循环、函数、项目实战等所有知识点，共30页</p >
+            <h2>课程课件</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-ppt/600/400" alt="Python语法精讲PPT封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Python语法精讲PPT</h3>
+                        <p>包含变量、循环、函数、项目实战等所有知识点，共30页高清PPT，适合初学者系统学习。</p>
+                        <a href="resources/课件/python语法精讲.pptx" class="download-btn" download="python语法精讲.pptx">下载PPT</a>
+                    </div>
                 </div>
-                <a href="#" class="download-btn" onclick="alert('课件已开始下载～')">下载PPT</a >
-            </div>
-            <div class="resource-card">
-                <div class="resource-info">
-                    <h3>Python学习笔记（PDF版）</h3>
-                    <p>整理核心知识点、易错点及解题思路，适合复习使用</p >
+                
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-notes/600/400" alt="Python学习笔记封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Python学习笔记（PDF版）</h3>
+                        <p>整理核心知识点、易错点及解题思路，适合复习使用，附带示例代码和练习题解答。</p>
+                        <a href="resources/课件/python学习笔记.pdf" class="download-btn" download="python学习笔记.pdf">下载PDF</a>
+                    </div>
                 </div>
-                <a href="#" class="download-btn" onclick="alert('笔记已开始下载～')">下载PDF</a >
             </div>
         </div>
 
         <!-- 代码源码类资源 -->
         <div class="resource-category">
-            <h2>二、实战项目源码</h2>
-            <div class="resource-card">
-                <div class="resource-info">
-                    <h3>5个实战项目完整源码</h3>
-                    <p>包含计算器、待办清单、猜数字游戏、简易爬虫、数据可视化源码</p >
+            <h2>实战项目源码</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-projects/600/400" alt="Python项目实战封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>5个实战项目完整源码</h3>
+                        <p>包含计算器、待办清单、猜数字游戏项目的完整源码和说明文档。</p>
+                        <a href="resources/项目源码/示例项目/hello.py" class="download-btn" download="hello.py">下载示例1</a>
+                        <a href="resources/项目源码/示例项目/guess_game.py" class="download-btn" download="guess_game.py">下载示例2</a>
+                    </div>
                 </div>
-                <a href="#" class="download-btn" onclick="alert('源码压缩包已开始下载～')">下载源码</a >
-            </div>
-            <div class="resource-card">
-                <div class="resource-info">
-                    <h3>在线练习参考答案</h3>
-                    <p>15道练习的完整代码及解析，帮助理解解题思路</p >
+                
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-answers/600/400" alt="练习题参考答案封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>在线练习参考答案</h3>
+                        <p>15道练习的完整代码及详细解析，帮助理解解题思路和最佳实践。</p>
+                        <a href="resources/项目源码/练习答案.txt" class="download-btn" download="练习答案.txt">下载答案</a>
+                    </div>
                 </div>
-                <a href="#" class="download-btn" onclick="alert('参考答案已开始下载～')">下载答案</a >
+                
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-examples/600/400" alt="Python经典示例封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Python经典代码示例集</h3>
+                        <p>100个精选Python代码片段，涵盖基础语法、常用算法和实用工具函数。</p>
+                        <a href="resources/项目源码/代码示例集.txt" class="download-btn" download="代码示例集.txt">下载示例</a>
+                    </div>
+                </div>
             </div>
         </div>
 
         <!-- 推荐书单类资源 -->
         <div class="resource-category">
-            <h2>三、推荐学习书单</h2>
-            <div class="resource-card">
-                <div class="resource-info">
-                    <h3>Python入门推荐书单（Excel版）</h3>
-                    <p>包含10本入门级书籍，标注难度、适合人群及推荐理由</p >
+            <h2>推荐学习书单</h2>
+            <div class="resource-grid">
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-books/600/400" alt="Python书籍推荐封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Python入门推荐书单</h3>
+                        <p>包含10本入门级书籍，标注难度、适合人群及推荐理由，帮助选择适合自己的学习材料。</p>
+                        <a href="resources/书单/推荐书单.txt" class="download-btn" download="推荐书单.txt">下载书单</a>
+                    </div>
                 </div>
-                <a href="#" class="download-btn" onclick="alert('书单已开始下载～')">下载书单</a >
+                
+                <div class="resource-card">
+                    <div class="resource-image">
+                        <img src="https://picsum.photos/seed/python-roadmap/600/400" alt="Python学习路线图封面">
+                    </div>
+                    <div class="resource-content">
+                        <h3>Python学习路线图</h3>
+                        <p>从入门到精通的学习规划，包含阶段目标、推荐资源和实战项目建议。</p>
+                        <a href="resources/书单/学习路线图.txt" class="download-btn" download="学习路线图.txt">下载路线图</a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // 移动端菜单切换
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            
+            // 切换汉堡菜单图标
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动到锚点
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+                // 关闭移动菜单
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+    <!-- 注册弹窗 -->
+    <div id="registerModal" class="register-modal" style="display: none;">
+        <div class="register-modal-content">
+            <div class="register-modal-header">
+                <h3>登录账号</h3>
+                <button id="closeRegisterModal" class="close-modal-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="register-modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                记住我
+                            </label>
+                            <a href="#" style="color: var(--primary-color); text-decoration: none;">忘记密码？</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        登录
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 注册弹窗样式 -->
+    <style>
+        /* 注册弹窗样式 */
+        .register-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: all 0.3s ease;
+        }
+        
+        .register-modal-content {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .register-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .register-modal-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+        }
+        
+        .close-modal-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+        
+        .register-modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .form-group.terms input {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+        
+        .form-group.terms label {
+            margin: 0;
+            font-weight: normal;
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .form-group.terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-primary.w-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            .register-modal-content {
+                width: 90%;
+                margin: 1rem;
+            }
+            
+            .register-modal-header,
+            .register-modal-body {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+
+    <!-- 登录弹窗JavaScript -->
+    <script>
+        // 登录弹窗功能
+        const registerButton = document.getElementById('registerButton');
+        const registerModal = document.getElementById('registerModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const loginForm = document.getElementById('loginForm');
+        
+        // 显示登录弹窗
+        registerButton.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        });
+        
+        // 关闭登录弹窗
+        closeRegisterModal.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            document.body.style.overflow = ''; // 恢复背景滚动
+        });
+        
+        // 点击弹窗外部关闭弹窗
+        registerModal.addEventListener('click', (e) => {
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // 表单提交处理
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // 简单的表单验证
+            if (password.length < 6) {
+                alert('密码长度不能少于6位！');
+                return;
+            }
+            
+            // 模拟登录成功
+            alert(`登录成功！欢迎回来，${username}！`);
+            
+            // 更新导航栏显示用户名
+            updateNavBarAfterLogin(username);
+            
+            // 重置表单并关闭弹窗
+            loginForm.reset();
+            registerModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // 登录后更新导航栏
+        function updateNavBarAfterLogin(username) {
+            // 创建用户信息显示元素
+            const userInfo = document.createElement('div');
+            userInfo.id = 'userInfo';
+            userInfo.className = 'user-info';
+            userInfo.innerHTML = `
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">${username}</span>
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn">
+                        <i class="fas fa-caret-down"></i>
+                    </button>
+                </div>
+            `;
+            
+            // 样式
+            userInfo.style.display = 'flex';
+            userInfo.style.alignItems = 'center';
+            userInfo.style.gap = '0.5rem';
+            userInfo.style.padding = '0.5rem 1rem';
+            userInfo.style.borderRadius = 'var(--button-border-radius)';
+            userInfo.style.backgroundColor = 'var(--primary-light)';
+            userInfo.style.color = 'var(--primary-color)';
+            userInfo.style.cursor = 'pointer';
+            userInfo.style.transition = 'var(--transition)';
+            
+            // 替换注册按钮
+            registerButton.parentNode.replaceChild(userInfo, registerButton);
+        }
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && registerModal.style.display === 'flex') {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+    </script>
 </body>
 </html>

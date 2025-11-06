@@ -1,0 +1,5 @@
+# Python代码示例集
+
+# 示例1：基本循环
+for i in range(5):
+    print(i)

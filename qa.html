@@ -3,90 +3,1556 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>常见问答 - Python学习问题汇总</title>
+    <title>常见问答 - Python编程入门教育网站</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 主样式 -->
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        nav { background: #2c3e50; padding: 1rem; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; }
-        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .qa-item { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 1.5rem 0; transition: box-shadow 0.3s; }
-        .qa-item:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
-        .qa-question { font-weight: bold; color: #2c3e50; margin-bottom: 0.8rem; }
-        .qa-answer { color: #34495e; line-height: 1.6; }
-        .question-form { margin: 3rem 0; padding: 2rem; background: #f8f9fa; border-radius: 8px; }
-        .form-group { margin: 1rem 0; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
-        input, textarea { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
-        button { background: #3498db; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #2980b9; }
+        /* 基础样式 */
+        :root {
+            --primary-color: #6366f1;       /* 靛蓝 */
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #a855f7;     /* 紫色 */
+            --text-dark: #1e293b;
+            --text-medium: #64748b;
+            --background-light: #f1f5f9;
+            --white: #ffffff;
+            --card-border-radius: 16px;
+            --button-border-radius: 8px;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08);
+            --shadow-hover: 0 20px 35px -10px rgba(99, 102, 241, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 排版 */
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.25rem;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* 容器 */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo i {
+            font-size: 1.75rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: var(--button-border-radius);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--button-border-radius);
+            padding: 0.625rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        
+        /* 主内容区域 */
+        .main {
+            margin-top: 5rem;
+            min-height: calc(100vh - 5rem);
+            padding: 2rem 0;
+        }
+        
+        /* 页面标题 */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .page-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 问答内容布局 */
+        .qa-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .qa-content {
+                grid-template-columns: 3fr 2fr;
+            }
+        }
+        
+        /* 问答列表区域 */
+        .questions-section {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .questions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .questions-header h2 {
+            margin-bottom: 0;
+        }
+        
+        .search-container {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 2.5rem 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+        
+        .search-input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-medium);
+        }
+        
+        /* 问答分类 */
+        .question-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .category-tag {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 2px solid transparent;
+        }
+        
+        .category-tag:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .category-tag.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        /* 问答项 */
+        .questions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .qa-item {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .qa-item:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
+        }
+        
+        .qa-item.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.15);
+        }
+        
+        .qa-question {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem;
+            cursor: pointer;
+            background-color: var(--white);
+            font-weight: 600;
+            color: var(--text-dark);
+            transition: var(--transition);
+        }
+        
+        .qa-question:hover {
+            background-color: rgba(99, 102, 241, 0.02);
+        }
+        
+        .qa-question-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .qa-question-number {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.875rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .qa-question-text {
+            flex: 1;
+        }
+        
+        .qa-toggle-icon {
+            transition: transform 0.3s ease;
+            color: var(--text-medium);
+        }
+        
+        .qa-item.active .qa-toggle-icon {
+            transform: rotate(180deg);
+            color: var(--primary-color);
+        }
+        
+        .qa-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, opacity 0.5s ease;
+            opacity: 0;
+            background-color: var(--white);
+        }
+        
+        .qa-item.active .qa-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+            opacity: 1;
+        }
+        
+        .qa-answer-content {
+            line-height: 1.7;
+            color: var(--text-medium);
+        }
+        
+        .qa-answer-content p {
+            margin-bottom: 1rem;
+        }
+        
+        .qa-answer-content p:last-child {
+            margin-bottom: 0;
+        }
+        
+        .qa-answer-content ul,
+        .qa-answer-content ol {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .qa-answer-content li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .qa-answer-content li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .qa-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+            color: var(--text-medium);
+        }
+        
+        .qa-likes {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .qa-likes:hover {
+            color: var(--primary-color);
+        }
+        
+        /* 问题表单区域 */
+        .question-form-section {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-container {
+            width: 100%;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-input,
+        .form-textarea,
+        .form-select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            outline: none;
+            background-color: var(--white);
+        }
+        
+        .form-input:focus,
+        .form-textarea:focus,
+        .form-select:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+        
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--text-medium);
+        }
+        
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-checkbox input[type="checkbox"] {
+            margin-top: 0.25rem;
+            width: auto;
+        }
+        
+        .form-checkbox-label {
+            font-size: 0.875rem;
+            color: var(--text-medium);
+            line-height: 1.5;
+        }
+        
+        .form-submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: var(--button-border-radius);
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .form-submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+        }
+        
+        .form-submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        /* 成功消息 */
+        .success-message {
+            display: none;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            color: #065f46;
+            padding: 1.5rem;
+            border-radius: var(--button-border-radius);
+            margin-bottom: 1.5rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .success-message.show {
+            display: block;
+        }
+        
+        .success-message-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            font-size: 1.125rem;
+        }
+        
+        /* 加载更多按钮 */
+        .load-more {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .load-more-btn {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--button-border-radius);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .load-more-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--white);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-medium);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: var(--text-medium);
+            font-size: 0.875rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .questions-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-container {
+                max-width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 4.5rem;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 4.5rem);
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: -10px 0 20px -15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                overflow-y: auto;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .questions-section,
+            .question-form-section {
+                padding: 1.5rem;
+            }
+            
+            .question-categories {
+                gap: 0.5rem;
+            }
+            
+            .category-tag {
+                padding: 0.375rem 0.75rem;
+                font-size: 0.8125rem;
+            }
+            
+            .qa-question {
+                padding: 1.25rem;
+            }
+            
+            .qa-item.active .qa-answer {
+                padding: 0 1.25rem 1.25rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .qa-question-content {
+                gap: 0.75rem;
+            }
+            
+            .qa-question-number {
+                width: 1.75rem;
+                height: 1.75rem;
+                font-size: 0.75rem;
+            }
+            
+            .qa-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.5rem;
+            }
+        }
+        
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">首页（课程大纲）</a ></li>
-            <li><a href="tutorial.html">教程详情</a ></li>
-            <li><a href="practice.html">在线练习</a ></li>
-            <li><a href="qa.html">常见问答</a ></li>
-            <li><a href="download.html">资料下载</a ></li>
-        </ul>
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>Python学习平台</span>
+            </a>
+            
+            <div id="navLinks" class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="tutorial.html" class="nav-link">教程详情</a>
+                <a href="practice.html" class="nav-link">在线练习</a>
+                <a href="qa.html" class="nav-link active">常见问答</a>
+                <a href="download.html" class="nav-link">资料下载</a>
+                <button id="registerButton" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        注册
+                    </button>
+            </div>
+            
+            <button id="hamburger" class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="main">
+        <div class="container">
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <h1 class="page-title">常见问答</h1>
+                <p class="page-subtitle">查找Python编程相关问题的解答，或者提出你的疑问</p>
+            </div>
+            
+            <!-- 问答内容区域 -->
+            <div class="qa-content">
+                <!-- 问答列表区域 -->
+                <div class="questions-section">
+                    <div class="questions-header">
+                        <h2>热门问题解答</h2>
+                        <div class="search-container">
+                            <input type="text" id="searchQuestions" class="search-input" placeholder="搜索问题...">
+                            <i class="fas fa-search search-icon"></i>
+                        </div>
+                    </div>
+                    
+                    <!-- 分类标签 -->
+                    <div class="question-categories">
+                        <span class="category-tag active" data-category="all">全部</span>
+                        <span class="category-tag" data-category="basic">基础语法</span>
+                        <span class="category-tag" data-category="installation">环境安装</span>
+                        <span class="category-tag" data-category="ide">编辑器/IDE</span>
+                        <span class="category-tag" data-category="error">常见错误</span>
+                        <span class="category-tag" data-category="advanced">进阶问题</span>
+                    </div>
+                    
+                    <!-- 问答列表 -->
+                    <div class="questions-list">
+                        <!-- 问答项 1 -->
+                        <div class="qa-item" data-category="basic">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">1</div>
+                                    <div class="qa-question-text">Python中变量名有什么命名规则？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>变量名只能包含字母、数字和下划线，且不能以数字开头；不能使用Python关键字（如if、for、def等）；区分大小写（如name和Name是两个不同变量）；建议使用下划线命名法（如user_name），避免中文变量名。</p>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-05-15</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 98</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问答项 2 -->
+                        <div class="qa-item" data-category="error">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">2</div>
+                                    <div class="qa-question-text">运行代码时提示"IndentationError: unexpected indent"是什么原因？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>这是缩进错误，Python对缩进敏感（用于区分代码块）。解决方法：确保同一代码块的缩进一致（推荐4个空格）；不要混合使用空格和Tab键；检查是否多缩进或少缩进了代码行。</p>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-06-10</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 124</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问答项 3 -->
+                        <div class="qa-item" data-category="basic">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">3</div>
+                                    <div class="qa-question-text">如何在Python中读取和写入文件？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>使用open()函数，语法：</p>
+                                    <ul>
+                                        <li>读取文件：f = open("file.txt", "r", encoding="utf-8") → content = f.read() → f.close()</li>
+                                        <li>写入文件：f = open("file.txt", "w", encoding="utf-8") → f.write("内容") → f.close()</li>
+                                    </ul>
+                                    <p>推荐使用with语句（自动关闭文件）：</p>
+                                    <pre style="background: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto;">with open("file.txt", "r", encoding="utf-8") as f:
+    content = f.read()</pre>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-07-05</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 87</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问答项 4 -->
+                        <div class="qa-item" data-category="advanced">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">4</div>
+                                    <div class="qa-question-text">列表和字典的区别是什么？分别用在什么场景？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>列表（list）用[]表示，按索引存储元素，元素可重复，适合有序数据（如成绩列表、待办事项）；字典（dict）用{}表示，按键值对存储，键唯一，适合通过键快速查找数据（如学生信息、配置参数）。</p>
+                                    <p>示例：</p>
+                                    <pre style="background: #f8fafc; padding: 1rem; border-radius: 8px; overflow-x: auto;"># 列表
+scores = [85, 92, 78, 90]
 
-    <div class="container">
-        <h1>Python学习常见问答汇总</h1>
-        <p>整理初学者高频问题，如有其他疑问可在下方提交</p >
-
-        <!-- 常见问答列表 -->
-        <div class="qa-item">
-            <div class="qa-question">Q1：Python中变量名有什么命名规则？</div>
-            <div class="qa-answer">A：变量名只能包含字母、数字和下划线，且不能以数字开头；不能使用Python关键字（如if、for、def等）；区分大小写（如name和Name是两个不同变量）；建议使用下划线命名法（如user_name），避免中文变量名。</div>
-        </div>
-
-        <div class="qa-item">
-            <div class="qa-question">Q2：运行代码时提示“IndentationError: unexpected indent”是什么原因？</div>
-            <div class="qa-answer">A：这是缩进错误，Python对缩进敏感（用于区分代码块）。解决方法：确保同一代码块的缩进一致（推荐4个空格）；不要混合使用空格和Tab键；检查是否多缩进或少缩进了代码行。</div>
-        </div>
-
-        <div class="qa-item">
-            <div class="qa-question">Q3：如何在Python中读取和写入文件？</div>
-            <div class="qa-answer">A：使用open()函数，语法：<br>
-                读取文件：f = open("file.txt", "r", encoding="utf-8") → content = f.read() → f.close()<br>
-                写入文件：f = open("file.txt", "w", encoding="utf-8") → f.write("内容") → f.close()<br>
-                推荐使用with语句（自动关闭文件）：with open("file.txt", "r") as f: content = f.read()
+# 字典
+student = {"name": "小明", "age": 18, "score": 95}</pre>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-08-20</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 76</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问答项 5 -->
+                        <div class="qa-item" data-category="installation">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">5</div>
+                                    <div class="qa-question-text">如何在Windows/Mac/Linux上安装Python？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>安装Python的步骤如下：</p>
+                                    <ol>
+                                        <li>访问Python官方网站：<a href="https://www.python.org/downloads/" target="_blank">https://www.python.org/downloads/</a></li>
+                                        <li>下载适合你操作系统的最新版本（推荐Python 3.10+）</li>
+                                        <li>运行安装程序：
+                                            <ul>
+                                                <li><strong>Windows</strong>：勾选"Add Python to PATH"，然后点击"Install Now"</li>
+                                                <li><strong>Mac</strong>：按照安装向导完成安装</li>
+                                                <li><strong>Linux</strong>：许多Linux发行版已预装Python，可通过包管理器安装最新版本</li>
+                                            </ul>
+                                        </li>
+                                        <li>验证安装：打开命令行（Windows）或终端（Mac/Linux），输入<code>python --version</code>或<code>python3 --version</code></li>
+                                    </ol>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-09-12</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 112</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 问答项 6 -->
+                        <div class="qa-item" data-category="ide">
+                            <div class="qa-question">
+                                <div class="qa-question-content">
+                                    <div class="qa-question-number">6</div>
+                                    <div class="qa-question-text">初学者应该使用什么编辑器或IDE进行Python开发？</div>
+                                </div>
+                                <i class="fas fa-chevron-down qa-toggle-icon"></i>
+                            </div>
+                            <div class="qa-answer">
+                                <div class="qa-answer-content">
+                                    <p>对于初学者，以下是几个推荐的Python开发工具：</p>
+                                    <ol>
+                                        <li><strong>IDLE</strong>：Python自带的简单IDE，适合完全的初学者，不需要额外安装</li>
+                                        <li><strong>Visual Studio Code</strong>：轻量级但功能强大的编辑器，安装Python扩展后体验很好，推荐大多数初学者使用</li>
+                                        <li><strong>PyCharm</strong>：专业的Python IDE，功能全面，有免费的社区版，适合长期学习Python的用户</li>
+                                        <li><strong>Jupyter Notebook</strong>：交互式开发环境，适合数据分析和学习，支持代码、文本和可视化内容混合</li>
+                                    </ol>
+                                </div>
+                                <div class="qa-meta">
+                                    <span>更新于：2023-10-05</span>
+                                    <span class="qa-likes"><i class="far fa-thumbs-up"></i> 89</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 加载更多按钮 -->
+                    <div class="load-more">
+                        <button class="load-more-btn">
+                            <i class="fas fa-sync-alt"></i>
+                            加载更多问题
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 问题表单区域 -->
+                <div class="question-form-section">
+                    <h2>提交你的问题</h2>
+                    <p>如果没有找到你需要的答案，请提交你的问题，我们会尽快回复。</p>
+                    
+                    <!-- 成功消息 -->
+                    <div id="successMessage" class="success-message">
+                        <div class="success-message-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span>提交成功！</span>
+                        </div>
+                        <p>感谢你的提问！我们的专家团队会尽快审核并回复你的问题。</p>
+                    </div>
+                    
+                    <!-- 问题表单 -->
+                    <form id="questionForm" class="form-container">
+                        <div class="form-group">
+                            <label for="questionTitle" class="form-label">问题标题 <span style="color: red;">*</span></label>
+                            <input type="text" id="questionTitle" class="form-input" placeholder="请简明扼要地描述你的问题" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="questionCategory" class="form-label">问题分类 <span style="color: red;">*</span></label>
+                            <select id="questionCategory" class="form-select" required>
+                                <option value="">请选择分类</option>
+                                <option value="basic">基础语法</option>
+                                <option value="installation">环境安装</option>
+                                <option value="ide">编辑器/IDE</option>
+                                <option value="error">常见错误</option>
+                                <option value="advanced">进阶问题</option>
+                                <option value="other">其他问题</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="questionDescription" class="form-label">问题描述 <span style="color: red;">*</span></label>
+                            <textarea id="questionDescription" class="form-textarea" placeholder="请详细描述你的问题，包括你尝试过的方法和遇到的错误信息等" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail" class="form-label">联系邮箱 <span style="color: red;">*</span></label>
+                            <input type="email" id="contactEmail" class="form-input" placeholder="请输入你的邮箱，以便我们回复你" required>
+                        </div>
+                        
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="subscribeNews" name="subscribeNews">
+                            <label for="subscribeNews" class="form-checkbox-label">
+                                订阅我们的Python学习通讯，获取最新教程和学习资源（可选）
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="form-submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            提交问题
+                        </button>
+                    </form>
+                </div>
             </div>
         </div>
-
-        <div class="qa-item">
-            <div class="qa-question">Q4：列表和字典的区别是什么？分别用在什么场景？</div>
-            <div class="qa-answer">A：列表（list）用[]表示，按索引存储元素，元素可重复，适合有序数据（如成绩列表、待办事项）；字典（dict）用{}表示，按键值对存储，键唯一，适合通过键快速查找数据（如学生信息、配置参数）。</div>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content container">
+            <div class="footer-column">
+                <h4>关于我们</h4>
+                <p>Python编程入门教育网站致力于为初学者提供高质量的Python学习资源和实践指导。</p>
+                <p>让编程变得简单有趣！</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>学习资源</h4>
+                <ul class="footer-links">
+                    <li><a href="tutorial.html"><i class="fas fa-book"></i> Python教程</a></li>
+                    <li><a href="practice.html"><i class="fas fa-code"></i> 在线练习</a></li>
+                    <li><a href="download.html"><i class="fas fa-download"></i> 资料下载</a></li>
+                    <li><a href="qa.html"><i class="fas fa-question-circle"></i> 常见问题</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>联系我们</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-envelope"></i> contact@pythonedu.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                    <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                </ul>
+            </div>
         </div>
-
-        <!-- 提问表单 -->
-        <div class="question-form">
-            <h2>提交你的问题</h2>
-            <form onsubmit="submitQuestion(); return false;">
-                <div class="form-group">
-                    <label for="user-name">你的昵称</label>
-                    <input type="text" id="user-name" required placeholder="请输入昵称">
-                </div>
-                <div class="form-group">
-                    <label for="user-question">问题内容</label>
-                    <textarea id="user-question" rows="4" required placeholder="请详细描述你的问题..."></textarea>
-                </div>
-                <button type="submit">提交问题</button>
-            </form>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Python编程入门教育网站. 保留所有权利.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.75rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            } else {
+                navbar.style.padding = '1rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // 汉堡菜单交互
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // 切换汉堡菜单图标
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        duration: 400
+                    });
+                    
+                    // 关闭移动菜单（如果打开）
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const icon = hamburger.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // 问答项展开/折叠功能
+        const qaItems = document.querySelectorAll('.qa-item');
+        
+        qaItems.forEach(item => {
+            const question = item.querySelector('.qa-question');
+            
+            question.addEventListener('click', () => {
+                // 切换当前项的active状态
+                item.classList.toggle('active');
+            });
+        });
+        
+        // 问题分类过滤
+        const categoryTags = document.querySelectorAll('.category-tag');
+        
+        categoryTags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                // 移除所有标签的active状态
+                categoryTags.forEach(t => t.classList.remove('active'));
+                // 添加当前标签的active状态
+                tag.classList.add('active');
+                
+                const category = tag.getAttribute('data-category');
+                
+                // 过滤问答项
+                qaItems.forEach(item => {
+                    if (category === 'all' || item.getAttribute('data-category') === category) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 问题搜索功能
+        const searchInput = document.getElementById('searchQuestions');
+        
+        searchInput.addEventListener('input', () => {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            
+            qaItems.forEach(item => {
+                const questionText = item.querySelector('.qa-question-text').textContent.toLowerCase();
+                const answerText = item.querySelector('.qa-answer-content').textContent.toLowerCase();
+                
+                if (questionText.includes(searchTerm) || answerText.includes(searchTerm)) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // 问题表单提交处理
+        const questionForm = document.getElementById('questionForm');
+        const successMessage = document.getElementById('successMessage');
+        
+        questionForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 在实际应用中，这里会发送数据到服务器
+            // 这里只是简单的演示
+            
+            // 显示成功消息
+            successMessage.classList.add('show');
+            
+            // 重置表单
+            questionForm.reset();
+            
+            // 滚动到成功消息
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            
+            // 5秒后隐藏成功消息
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        });
+        
+        // 点赞功能
+        const likeButtons = document.querySelectorAll('.qa-likes');
+        
+        likeButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const icon = button.querySelector('i');
+                const countElement = button.lastChild;
+                const count = parseInt(countElement.textContent.trim());
+                
+                if (icon.classList.contains('far')) {
+                    // 点赞
+                    icon.classList.remove('far');
+                    icon.classList.add('fas');
+                    icon.style.color = '#6366f1';
+                    countElement.textContent = ` ${count + 1}`;
+                } else {
+                    // 取消点赞
+                    icon.classList.remove('fas');
+                    icon.classList.add('far');
+                    icon.style.color = '';
+                    countElement.textContent = ` ${count - 1}`;
+                }
+            });
+        });
+        
+        // 加载更多功能
+        const loadMoreButton = document.querySelector('.load-more-btn');
+        let isLoading = false;
+        
+        loadMoreButton.addEventListener('click', () => {
+            if (isLoading) return;
+            
+            isLoading = true;
+            loadMoreButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> 加载中...';
+            
+            // 模拟加载延迟
+            setTimeout(() => {
+                // 在实际应用中，这里会从服务器加载更多问题
+                // 这里只是简单的演示
+                alert('已加载全部问题！');
+                
+                loadMoreButton.innerHTML = '<i class="fas fa-sync-alt"></i> 加载更多问题';
+                isLoading = false;
+            }, 1500);
+        });
+    </script>
+    <!-- 注册弹窗 -->
+    <div id="registerModal" class="register-modal" style="display: none;">
+        <div class="register-modal-content">
+            <div class="register-modal-header">
+                <h3>登录账号</h3>
+                <button id="closeRegisterModal" class="close-modal-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="register-modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">用户名</label>
+                        <input type="text" id="username" name="username" placeholder="请输入用户名" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                记住我
+                            </label>
+                            <a href="#" style="color: var(--primary-color); text-decoration: none;">忘记密码？</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        登录
+                    </button>
+                </form>
+            </div>
         </div>
     </div>
 
-    <script>
-        // 提交问题提示
-        function submitQuestion() {
-            const name = document.getElementById("user-name").value;
-            alert(`感谢 ${name} 的提问！我们会尽快整理回复～`);
-            document.getElementById("user-name").value = "";
-            document.getElementById("user-question").value = "";
+    <!-- 注册弹窗样式 -->
+    <style>
+        /* 注册弹窗样式 */
+        .register-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: all 0.3s ease;
         }
+        
+        .register-modal-content {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .register-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .register-modal-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+        }
+        
+        .close-modal-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+        
+        .register-modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .form-group.terms input {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+        
+        .form-group.terms label {
+            margin: 0;
+            font-weight: normal;
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .form-group.terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-primary.w-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 640px) {
+            .register-modal-content {
+                width: 90%;
+                margin: 1rem;
+            }
+            
+            .register-modal-header,
+            .register-modal-body {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+
+    <!-- 登录弹窗JavaScript -->
+    <script>
+        // 登录弹窗功能
+        const registerButton = document.getElementById('registerButton');
+        const registerModal = document.getElementById('registerModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const loginForm = document.getElementById('loginForm');
+        
+        // 显示登录弹窗
+        registerButton.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        });
+        
+        // 关闭登录弹窗
+        closeRegisterModal.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            document.body.style.overflow = ''; // 恢复背景滚动
+        });
+        
+        // 点击弹窗外部关闭弹窗
+        registerModal.addEventListener('click', (e) => {
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // 表单提交处理
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // 简单的表单验证
+            if (password.length < 6) {
+                alert('密码长度不能少于6位！');
+                return;
+            }
+            
+            // 模拟登录成功
+            alert(`登录成功！欢迎回来，${username}！`);
+            
+            // 更新导航栏显示用户名
+            updateNavBarAfterLogin(username);
+            
+            // 重置表单并关闭弹窗
+            loginForm.reset();
+            registerModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // 登录后更新导航栏
+        function updateNavBarAfterLogin(username) {
+            // 创建用户信息显示元素
+            const userInfo = document.createElement('div');
+            userInfo.id = 'userInfo';
+            userInfo.className = 'user-info';
+            userInfo.innerHTML = `
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">${username}</span>
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn">
+                        <i class="fas fa-caret-down"></i>
+                    </button>
+                </div>
+            `;
+            
+            // 样式
+            userInfo.style.display = 'flex';
+            userInfo.style.alignItems = 'center';
+            userInfo.style.gap = '0.5rem';
+            userInfo.style.padding = '0.5rem 1rem';
+            userInfo.style.borderRadius = 'var(--button-border-radius)';
+            userInfo.style.backgroundColor = 'var(--primary-light)';
+            userInfo.style.color = 'var(--primary-color)';
+            userInfo.style.cursor = 'pointer';
+            userInfo.style.transition = 'var(--transition)';
+            
+            // 替换注册按钮
+            registerButton.parentNode.replaceChild(userInfo, registerButton);
+        }
+        
+        // 按ESC键关闭弹窗
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && registerModal.style.display === 'flex') {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
     </script>
 </body>
 </html>

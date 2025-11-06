@@ -1,0 +1,9 @@
+# 练习答案
+
+## 练习1答案
+print("Hello World")
+
+## 练习2答案
+a = 10
+b = 20
+print(a + b)

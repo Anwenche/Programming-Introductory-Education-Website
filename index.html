@@ -3,87 +3,1258 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Python编程入门教育网站 - 首页</title>
+    <title>Python编程入门教育网站</title>
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        nav { background: #2c3e50; padding: 1rem; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; }
-        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .module-card { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; transition: box-shadow 0.3s; }
-        .module-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .progress-tracker { margin: 2rem 0; padding: 1rem; background: #f8f9fa; border-radius: 8px; }
-        .progress-item { margin: 0.5rem 0; }
-        button { background: #3498db; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
-        button:hover { background: #2980b9; }
+        /* 全局变量定义 */
+        :root {
+            /* 颜色系统 */
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #a855f7;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            
+            /* 尺寸与间距 */
+            --border-radius-card: 16px;
+            --border-radius-btn: 8px;
+            --border-radius-img: 12px;
+            --shadow-card: 0 10px 25px -5px rgba(99, 102, 241, 0.08);
+            --shadow-card-hover: 0 20px 25px -5px rgba(99, 102, 241, 0.1), 0 10px 10px -5px rgba(99, 102, 241, 0.04);
+            --shadow-btn: 0 4px 6px -1px rgba(99, 102, 241, 0.1), 0 2px 4px -1px rgba(99, 102, 241, 0.06);
+            
+            /* 过渡动画 */
+            --transition-normal: 0.3s ease;
+            --transition-slow: 0.4s ease;
+        }
+        
+        /* 全局样式重置 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 标题样式 */
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+        
+        /* 导航栏样式 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background-color: rgba(255, 255, 255, 0);
+            backdrop-filter: blur(0);
+            z-index: 1000;
+            transition: all var(--transition-normal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 0.8rem 2rem;
+        }
+        
+        .navbar .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar .logo i {
+            margin-right: 0.5rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: all var(--transition-normal);
+            position: relative;
+        }
+        
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-normal);
+        }
+        
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        
+        /* 汉堡菜单样式 */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-primary);
+        }
+        
+        /* 横幅区域样式 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(168, 85, 247, 0.05));
+            position: relative;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://picsum.photos/id/3/1200/800');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 0.875rem 1.75rem;
+            border: none;
+            border-radius: var(--border-radius-btn);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-normal);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            box-shadow: var(--shadow-btn);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2), 0 4px 6px -2px rgba(99, 102, 241, 0.1);
+        }
+        
+        .btn-secondary {
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* 主内容区域样式 */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        
+        .section {
+            margin-bottom: 6rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 2px;
+        }
+        
+        /* 学习进度追踪卡片样式 */
+        .progress-tracker {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            padding: 2rem;
+            margin-bottom: 3rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .progress-tracker:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-header h3 {
+            margin-bottom: 0;
+        }
+        
+        .progress-percentage {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background-color: var(--bg-color);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 6px;
+            transition: width var(--transition-slow);
+        }
+        
+        .progress-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .progress-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(99, 102, 241, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.125rem;
+        }
+        
+        .progress-text h4 {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        
+        .progress-text p {
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+        
+        /* 核心模块卡片样式 */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .module-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+        
+        .module-image {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .module-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-normal);
+            border-radius: var(--border-radius-img) var(--border-radius-img) 0 0;
+        }
+        
+        .module-card:hover .module-image img {
+            transform: scale(1.03);
+        }
+        
+        .module-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .module-content h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+        }
+        
+        .module-content p {
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+        
+        .module-link {
+            display: inline-flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all var(--transition-normal);
+        }
+        
+        .module-link i {
+            margin-left: 0.5rem;
+            transition: transform var(--transition-normal);
+        }
+        
+        .module-link:hover {
+            color: var(--primary-dark);
+        }
+        
+        .module-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        /* 页脚样式 */
+        footer {
+            background-color: var(--text-primary);
+            color: white;
+            padding: 3rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+        
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary-light);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color var(--transition-normal);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 0;
+        }
+        
+        /* Python学习路径样式 */
+        .section-description {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .learning-path {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            position: relative;
+        }
+        
+        .path-stage {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius-card);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            transition: all var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .path-stage::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background-color: #e2e8f0;
+            transition: background-color var(--transition-normal);
+        }
+        
+        .path-stage.active {
+            transform: translateX(5px);
+            box-shadow: var(--shadow-card-hover);
+        }
+        
+        .path-stage.active::before {
+            background-color: var(--primary-color);
+        }
+        
+        .stage-number {
+            width: 50px;
+            height: 50px;
+            background-color: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            transition: all var(--transition-normal);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .path-stage.active .stage-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        
+        .stage-content {
+            flex-grow: 1;
+        }
+        
+        .stage-content h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .path-stage.active .stage-content h3 {
+            color: var(--primary-color);
+        }
+        
+        .stage-content p {
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .stage-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .detail-item i {
+            font-size: 0.8rem;
+            transition: all var(--transition-normal);
+        }
+        
+        .path-stage.active .detail-item i.fas.fa-check-circle {
+            color: var(--primary-color);
+        }
+        
+        .path-stage.active .detail-item i.fas.fa-circle {
+            color: #cbd5e1;
+        }
+        
+        .path-stage .detail-item i.fas.fa-circle {
+            color: #cbd5e1;
+        }
+        
+        .stage-btn {
+            margin-top: 0.5rem;
+        }
+        
+        .stage-btn.locked {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+        
+        .stage-btn.locked:hover {
+            transform: none;
+            background-color: var(--card-bg);
+            color: var(--primary-color);
+        }
+        
+        .stage-connector {
+            height: 2rem;
+            width: 2px;
+            background-color: #e2e8f0;
+            margin-left: 24px;
+            transition: background-color var(--transition-normal);
+        }
+        
+        .path-stage.active + .stage-connector {
+            background-color: var(--primary-light);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 3rem 1.5rem;
+            }
+            
+            .progress-details {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--card-bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right var(--transition-normal);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: block;
+                z-index: 1000;
+            }
+            
+            .hero {
+                padding: 0 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .hero-buttons .btn {
+                width: 100%;
+            }
+            
+            .progress-details {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 2rem 1rem;
+            }
+            
+            .navbar {
+                padding: 0.75rem 1rem;
+            }
+            
+            .hero {
+                padding: 0 1rem;
+            }
+            
+            .section {
+                margin-bottom: 4rem;
+            }
+            
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- 导航栏 -->
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">首页（课程大纲）</a ></li>
-            <li><a href="tutorial.html">教程详情</a ></li>
-            <li><a href="practice.html">在线练习</a ></li>
-            <li><a href="qa.html">常见问答</a ></li>
-            <li><a href="download.html">资料下载</a ></li>
-        </ul>
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>Python学习平台</span>
+            </a>
+            
+            <div id="navLinks" class="nav-links">
+                <a href="index.html" class="nav-link active">首页</a>
+                <a href="tutorial.html" class="nav-link">教程详情</a>
+                <a href="practice.html" class="nav-link">在线练习</a>
+                <a href="qa.html" class="nav-link">常见问答</a>
+                <a href="download.html" class="nav-link">资料下载</a>
+            </div>
+            
+            <button id="hamburger" class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
-
-    <div class="container">
-        <h1>Python编程入门 - 从零到精通</h1>
-        <p>适合零基础学习者，系统掌握Python核心技能</p >
-
-        <!-- 学习进度追踪 -->
-        <div class="progress-tracker">
-            <h3>我的学习进度</h3>
-            <div class="progress-item">
-                <label><input type="checkbox"> 1. 语法精讲（已完成）</label>
-            </div>
-            <div class="progress-item">
-                <label><input type="checkbox"> 2. 实例演示（未完成）</label>
-            </div>
-            <div class="progress-item">
-                <label><input type="checkbox"> 3. 在线练习（未完成）</label>
-            </div>
-            <div class="progress-item">
-                <label><input type="checkbox"> 4. 常见问题（未完成）</label>
-            </div>
-            <div class="progress-item">
-                <label><input type="checkbox"> 5. 资源下载（未完成）</label>
+    
+    <!-- 横幅区域 -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Python编程入门教育</h1>
+            <p>从基础语法到实战项目，循序渐进学习Python编程，开启编程之旅</p>
+            <div class="hero-buttons">
+                <a href="tutorial.html" class="btn btn-primary">
+                    <i class="fas fa-book"></i>
+                    开始学习
+                </a>
+                <a href="practice.html" class="btn btn-secondary">
+                    <i class="fas fa-code"></i>
+                    在线练习
+                </a>
             </div>
         </div>
-
+    </section>
+    
+    <!-- 主内容区域 -->
+    <main>
+        <!-- 学习进度追踪卡片 -->
+        <section class="section">
+            <div class="container">
+                <div class="progress-tracker">
+                    <div class="progress-header">
+                        <h3>学习进度追踪</h3>
+                        <span class="progress-percentage">25%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 25%;"></div>
+                    </div>
+                    <div class="progress-details">
+                        <div class="progress-item">
+                            <div class="progress-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="progress-text">
+                                <h4>已学章节</h4>
+                                <p>3/12 章节</p>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="progress-text">
+                                <h4>已完成练习</h4>
+                                <p>5/20 练习</p>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-icon">
+                                <i class="fas fa-tasks"></i>
+                            </div>
+                            <div class="progress-text">
+                                <h4>掌握技能</h4>
+                                <p>基础语法、变量、数据类型</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
         <!-- 核心模块卡片 -->
-        <div class="module-card">
-            <h2>1. 语法精讲</h2>
-            <p>覆盖变量、数据类型、循环、条件判断、函数等核心知识点，配可视化图解</p >
-            <a href="tutorial.html"><button>进入学习</button></a >
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">核心学习模块</h2>
+                <div class="modules-grid">
+                    <!-- 语法精讲模块 -->
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://picsum.photos/id/0/600/400" alt="Python语法精讲">
+                        </div>
+                        <div class="module-content">
+                            <h3>语法精讲</h3>
+                            <p>系统学习Python基础语法，包括变量、数据类型、控制流、函数等核心概念，通过实例深入理解。</p>
+                            <a href="tutorial.html" class="module-link">
+                                查看详情
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 实例演示模块 -->
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://picsum.photos/id/180/600/400" alt="Python实例演示">
+                        </div>
+                        <div class="module-content">
+                            <h3>实例演示</h3>
+                            <p>通过实际项目案例学习，包括计算器、待办清单、简易游戏等实用程序的开发过程。</p>
+                            <a href="tutorial.html#cases" class="module-link">
+                                查看详情
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 在线练习模块 -->
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://picsum.photos/id/160/600/400" alt="Python在线练习">
+                        </div>
+                        <div class="module-content">
+                            <h3>在线练习</h3>
+                            <p>提供交互式代码编辑器，实时运行和验证代码，巩固所学知识，提升编程能力。</p>
+                            <a href="practice.html" class="module-link">
+                                开始练习
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 常见问答模块 -->
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://picsum.photos/id/1/600/400" alt="Python常见问答">
+                        </div>
+                        <div class="module-content">
+                            <h3>常见问答</h3>
+                            <p>汇总初学者常见问题和疑惑，提供详细解答，帮助解决学习过程中的困难。</p>
+                            <a href="qa.html" class="module-link">
+                                查看问答
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 资料下载模块 -->
+                    <div class="module-card">
+                        <div class="module-image">
+                            <img src="https://picsum.photos/id/24/600/400" alt="Python学习资料">
+                        </div>
+                        <div class="module-content">
+                            <h3>资料下载</h3>
+                            <p>提供精选Python学习资源，包括电子书、代码示例、项目模板等，方便离线学习。</p>
+                            <a href="download.html" class="module-link">
+                                下载资料
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Python学习路径 -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Python学习路径</h2>
+                <p class="section-description">按照以下路径循序渐进学习，从零基础到实战应用，全面掌握Python编程技能</p>
+                
+                <div class="learning-path">
+                    <!-- 阶段一：基础入门 -->
+                    <div class="path-stage active">
+                        <div class="stage-number">1</div>
+                        <div class="stage-content">
+                            <h3>基础入门</h3>
+                            <p>Python环境搭建、变量、数据类型、运算符、基本输入输出</p>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>Python安装与环境配置</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>变量与数据类型</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-check-circle"></i>
+                                    <span>基本输入输出操作</span>
+                                </div>
+                            </div>
+                            <a href="tutorial.html#basic" class="btn btn-primary stage-btn">开始学习</a>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段指示器 -->
+                    <div class="stage-connector"></div>
+                    
+                    <!-- 阶段二：进阶学习 -->
+                    <div class="path-stage">
+                        <div class="stage-number">2</div>
+                        <div class="stage-content">
+                            <h3>进阶学习</h3>
+                            <p>控制流、函数、模块、文件操作、异常处理</p>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>条件语句与循环</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>函数定义与调用</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>模块与包</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>文件操作</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary stage-btn locked">未解锁</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段指示器 -->
+                    <div class="stage-connector"></div>
+                    
+                    <!-- 阶段三：数据结构 -->
+                    <div class="path-stage">
+                        <div class="stage-number">3</div>
+                        <div class="stage-content">
+                            <h3>数据结构</h3>
+                            <p>列表、元组、字典、集合、字符串处理</p>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>列表与元组</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>字典与集合</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>字符串处理</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary stage-btn locked">未解锁</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段指示器 -->
+                    <div class="stage-connector"></div>
+                    
+                    <!-- 阶段四：面向对象 -->
+                    <div class="path-stage">
+                        <div class="stage-number">4</div>
+                        <div class="stage-content">
+                            <h3>面向对象编程</h3>
+                            <p>类与对象、继承、多态、封装、魔术方法</p>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>类与对象基础</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>继承与多态</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>封装与属性</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary stage-btn locked">未解锁</button>
+                        </div>
+                    </div>
+                    
+                    <!-- 阶段指示器 -->
+                    <div class="stage-connector"></div>
+                    
+                    <!-- 阶段五：实战项目 -->
+                    <div class="path-stage">
+                        <div class="stage-number">5</div>
+                        <div class="stage-content">
+                            <h3>实战项目</h3>
+                            <p>小型应用开发、数据分析、Web应用</p>
+                            <div class="stage-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>简易计算器</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>待办事项管理</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-circle"></i>
+                                    <span>数据分析实例</span>
+                                </div>
+                            </div>
+                            <button class="btn btn-secondary stage-btn locked">未解锁</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>关于我们</h4>
+                <p>专注于Python编程教育，提供高质量的学习资源和实践环境，帮助初学者快速入门编程。</p>
+            </div>
+            <div class="footer-column">
+                <h4>快速链接</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> 首页</a></li>
+                    <li><a href="tutorial.html"><i class="fas fa-book"></i> 教程详情</a></li>
+                    <li><a href="practice.html"><i class="fas fa-code"></i> 在线练习</a></li>
+                    <li><a href="qa.html"><i class="fas fa-question-circle"></i> 常见问答</a></li>
+                    <li><a href="download.html"><i class="fas fa-download"></i> 资料下载</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>联系方式</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-envelope"></i> contact@pythonedu.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> 北京市海淀区</a></li>
+                </ul>
+            </div>
         </div>
-
-        <div class="module-card">
-            <h2>2. 实例演示</h2>
-            <p>5个实战小项目：计算器、待办清单、猜数字游戏、简易爬虫、数据可视化</p >
-            <a href="tutorial.html#cases"><button>查看案例</button></a >
+        <div class="footer-bottom">
+            <p>&copy; 2023 Python编程入门教育网站. 保留所有权利.</p>
         </div>
-
-        <div class="module-card">
-            <h2>3. 在线练习</h2>
-            <p>15道分级练习题，支持在线编写代码并实时验证答案</p >
-            <a href="practice.html"><button>开始练习</button></a >
-        </div>
-
-        <div class="module-card">
-            <h2>4. 常见问题</h2>
-            <p>整理初学者高频问题及解决方案，支持留言提问</p >
-            <a href="qa.html"><button>查看问答</button></a >
-        </div>
-
-        <div class="module-card">
-            <h2>5. 资源下载</h2>
-            <p>课件PPT、代码模板、实战项目源码、推荐学习书单</p >
-            <a href="download.html"><button>立即下载</button></a >
-        </div>
-    </div>
+    </footer>
+    
+    <!-- JavaScript代码 -->
+    <script>
+        // 导航栏滚动效果
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // 汉堡菜单交互
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        const navItems = navLinks.querySelectorAll('a');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // 切换图标
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 点击导航链接关闭菜单
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const icon = hamburger.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            });
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 进度条动画效果
+        const progressFill = document.querySelector('.progress-fill');
+        let width = 0;
+        const targetWidth = 25; // 目标进度百分比
+        const interval = setInterval(() => {
+            if (width >= targetWidth) {
+                clearInterval(interval);
+            } else {
+                width++;
+                progressFill.style.width = width + '%';
+            }
+        }, 20);
+        
+        // Python学习路径动画效果
+        document.addEventListener('DOMContentLoaded', () => {
+            const pathStages = document.querySelectorAll('.path-stage');
+            const stageConnectors = document.querySelectorAll('.stage-connector');
+            
+            // 初始设置：隐藏所有路径阶段，准备动画
+            pathStages.forEach((stage, index) => {
+                stage.style.opacity = '0';
+                stage.style.transform = 'translateX(-20px)';
+                stage.style.transition = `all 0.5s ease ${index * 0.1}s`;
+            });
+            
+            stageConnectors.forEach((connector, index) => {
+                connector.style.opacity = '0';
+                connector.style.height = '0';
+                connector.style.transition = `all 0.5s ease ${(index + 0.5) * 0.1}s`;
+            });
+            
+            // 监听滚动，触发动画
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => {
+                            animatePathStages();
+                        }, 300);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            const learningPath = document.querySelector('.learning-path');
+            if (learningPath) {
+                observer.observe(learningPath);
+            }
+            
+            // 动画函数
+            function animatePathStages() {
+                pathStages.forEach((stage, index) => {
+                    setTimeout(() => {
+                        stage.style.opacity = '1';
+                        stage.style.transform = stage.classList.contains('active') ? 'translateX(5px)' : 'translateX(0)';
+                    }, index * 150);
+                });
+                
+                stageConnectors.forEach((connector, index) => {
+                    setTimeout(() => {
+                        connector.style.opacity = '1';
+                        connector.style.height = '2rem';
+                    }, (index + 0.5) * 150);
+                });
+            }
+            
+            // 为活跃阶段添加脉动效果
+            const activeStage = document.querySelector('.path-stage.active');
+            if (activeStage) {
+                const stageNumber = activeStage.querySelector('.stage-number');
+                
+                // 创建脉动动画
+                stageNumber.addEventListener('mouseenter', () => {
+                    stageNumber.style.transform = 'scale(1.1)';
+                });
+                
+                stageNumber.addEventListener('mouseleave', () => {
+                    stageNumber.style.transform = 'scale(1)';
+                });
+                
+                // 添加阶段卡片的悬停效果
+                activeStage.addEventListener('mouseenter', () => {
+                    activeStage.style.transform = 'translateX(10px)';
+                    activeStage.style.boxShadow = '0 20px 25px -5px rgba(99, 102, 241, 0.15), 0 10px 10px -5px rgba(99, 102, 241, 0.1)';
+                });
+                
+                activeStage.addEventListener('mouseleave', () => {
+                    activeStage.style.transform = 'translateX(5px)';
+                    activeStage.style.boxShadow = 'var(--shadow-card-hover)';
+                });
+            }
+            
+            // 为已完成的详情项添加悬停效果
+            const completedItems = document.querySelectorAll('.path-stage.active .detail-item i.fa-check-circle');
+            completedItems.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    item.style.transform = 'scale(1.2) rotate(10deg)';
+                    item.style.color = 'var(--primary-dark)';
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    item.style.transform = 'scale(1) rotate(0)';
+                    item.style.color = 'var(--primary-color)';
+                });
+            });
+        });
+    </script>
 </body>
 </html>

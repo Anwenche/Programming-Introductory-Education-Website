@@ -1,61 +1,2591 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>在线练习 - Python代码测试</title>
+    <title>Online Practice - Python Programming Introductory Education Website</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 主样式 -->
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
-        nav { background: #2c3e50; padding: 1rem; }
-        .nav-links { list-style: none; display: flex; gap: 2rem; }
-        .nav-links a { color: white; text-decoration: none; font-weight: bold; }
-        .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
-        .exercise { border: 1px solid #eee; border-radius: 8px; padding: 1.5rem; margin: 2rem 0; }
-        .code-editor { width: 100%; height: 200px; padding: 1rem; border: 1px solid #ccc; border-radius: 4px; font-family: 'Courier New', monospace; font-size: 14px; resize: none; margin: 1rem 0; }
-        .output { margin: 1rem 0; padding: 1rem; background: #f5f5f5; border-radius: 4px; min-height: 50px; }
-        .correct { color: green; font-weight: bold; }
-        .error { color: red; font-weight: bold; }
-        button { background: #2ecc71; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 4px; cursor: pointer; margin-right: 1rem; }
-        button:hover { background: #27ae60; }
-        .reset-btn { background: #e74c3c; }
-        .reset-btn:hover { background: #c0392b; }
+        /* 基础样式 */
+        :root {
+            --primary-color: #6366f1;       /* Indigo */
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary-color: #a855f7;     /* Purple */
+            --text-dark: #1e293b;
+            --text-medium: #64748b;
+            --background-light: #f1f5f9;
+            --white: #ffffff;
+            --card-border-radius: 16px;
+            --button-border-radius: 8px;
+            --transition: all 0.3s ease;
+            --shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.08);
+            --shadow-hover: 0 20px 35px -10px rgba(99, 102, 241, 0.15);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* 排版 */
+        h1 {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+        }
+        
+        h2 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 600;
+            line-height: 1.3;
+            color: var(--text-dark);
+            margin-bottom: 1.25rem;
+        }
+        
+        h3 {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 600;
+            line-height: 1.4;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        p {
+            font-size: 1rem;
+            color: var(--text-medium);
+            margin-bottom: 1.25rem;
+        }
+        
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        a:hover {
+            color: var(--primary-dark);
+        }
+        
+        /* 容器 */
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            padding: 1rem 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .logo i {
+            font-size: 1.75rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        
+        .nav-link {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            border: none;
+            border-radius: var(--button-border-radius);
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, var(--primary-dark), var(--secondary-color));
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: var(--button-border-radius);
+            padding: 0.625rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .hamburger {
+            display: none;
+            background: transparent;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+        
+        /* Main content area */
+        .main {
+            margin-top: 5rem;
+            min-height: calc(100vh - 5rem);
+            padding: 2rem 0;
+        }
+        
+        /* Page title */
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        
+        .page-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .page-subtitle {
+            font-size: 1.125rem;
+            color: var(--text-medium);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* Practice content area */
+        .practice-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        /* Practice task card */
+        .exercise-card {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .exercise-card:hover {
+            box-shadow: var(--shadow-hover);
+            transform: translateY(-5px);
+        }
+        
+        .exercise-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .exercise-number {
+            background-color: var(--primary-color);
+            color: var(--white);
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+        
+        .exercise-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .exercise-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-tag {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            padding: 0.375rem 0.75rem;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+        
+        .exercise-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+        
+        .exercise-hints {
+            background-color: rgba(168, 85, 247, 0.05);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 var(--button-border-radius) var(--button-border-radius) 0;
+        }
+        
+        .exercise-hints-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+        
+        /* Code editor area */
+        .editor-section {
+            margin-bottom: 2rem;
+        }
+        
+        .editor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            background-color: #2d3748;
+            border-radius: var(--button-border-radius) var(--button-border-radius) 0 0;
+            color: var(--white);
+        }
+        
+        .editor-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .editor-controls {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .editor-btn {
+            background-color: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: var(--button-border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .editor-btn:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .editor-btn.run {
+            background-color: #10b981;
+            border-color: #10b981;
+        }
+        
+        .editor-btn.run:hover {
+            background-color: #059669;
+            border-color: #059669;
+        }
+        
+        .editor-btn.clear {
+            background-color: #ef4444;
+            border-color: #ef4444;
+        }
+        
+        .editor-btn.clear:hover {
+            background-color: #dc2626;
+            border-color: #dc2626;
+        }
+        
+        .code-editor {
+            width: 100%;
+            min-height: 300px;
+            padding: 1rem;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border: none;
+            border-radius: 0 0 var(--button-border-radius) var(--button-border-radius);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 1rem;
+            line-height: 1.5;
+            resize: vertical;
+            outline: none;
+        }
+        
+        /* Output result area */
+        .output-section {
+            margin-top: 1.5rem;
+        }
+        
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            background-color: #475569;
+            border-radius: var(--button-border-radius) var(--button-border-radius) 0 0;
+            color: var(--white);
+        }
+        
+        .output-title {
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .output-content {
+            width: 100%;
+            min-height: 150px;
+            padding: 1rem;
+            background-color: #334155;
+            color: #e2e8f0;
+            border-radius: 0 0 var(--button-border-radius) var(--button-border-radius);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        /* Solution reference area */
+        .solution-section {
+            margin-top: 3rem;
+        }
+        
+        .solution-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .solution-toggle {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--button-border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .solution-toggle:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+        
+        .solution-content {
+            display: none;
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .solution-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .solution-explanation {
+            margin-bottom: 1.5rem;
+        }
+        
+        .solution-code-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding: 0.75rem 1rem;
+            background-color: #2d3748;
+            border-radius: var(--button-border-radius) var(--button-border-radius) 0 0;
+            color: var(--white);
+        }
+        
+        .solution-code {
+            width: 100%;
+            padding: 1rem;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            border-radius: 0 0 var(--button-border-radius) var(--button-border-radius);
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+        
+        /* Progress tracker */
+        .progress-tracker {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .progress-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .progress-title i {
+            color: var(--primary-color);
+        }
+        
+        .progress-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .progress-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-item:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
+        }
+        
+        .progress-item.active {
+            border-color: var(--primary-color);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        
+        .progress-item-content {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .progress-number {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+        
+        .progress-info {
+            flex: 1;
+        }
+        
+        .progress-title-item {
+            font-weight: 500;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+        
+        .progress-status {
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .progress-status.completed {
+            color: #10b981; /* 绿色 */
+        }
+        
+        .progress-status.in-progress {
+            color: #f59e0b; /* 橙色 */
+        }
+        
+        .progress-status.not-started {
+            color: #94a3b8; /* 灰色 */
+        }
+        
+        .progress-checkbox {
+            width: 1.25rem;
+            height: 1.25rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .progress-checkbox.checked {
+            background-color: #10b981;
+            border-color: #10b981;
+            color: white;
+        }
+        
+        /* 任务详情面板 */
+        .task-details {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            display: none;
+        }
+        
+        .task-details.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .task-details-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .task-details-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .task-details-close {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.25rem;
+        }
+        
+        .task-details-close:hover {
+            color: var(--text-dark);
+        }
+        
+        .task-details-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .task-section h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .task-section ul {
+            padding-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .task-section li {
+            margin-bottom: 0.5rem;
+            color: var(--text-medium);
+        }
+        
+        .task-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-status {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-status.complete {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .btn-status.complete:hover {
+            background-color: #059669;
+            transform: translateY(-2px);
+        }
+        
+        .btn-status.in-progress {
+            background-color: #f59e0b;
+            color: white;
+        }
+        
+        
+        .btn-status.in-progress:hover {
+            background-color: #d97706;
+            transform: translateY(-2px);
+        }
+        
+        /* 练习选择器 */
+        .exercises-selector {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+        
+        .exercises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .exercise-option {
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .exercise-option:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 6px -1px rgba(99, 102, 241, 0.1);
+        }
+        
+        .exercise-option.active {
+            border-color: var(--primary-color);
+            background-color: rgba(99, 102, 241, 0.05);
+        }
+        
+        .exercise-option-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+        
+        .exercise-option-difficulty {
+            font-size: 0.875rem;
+            color: var(--text-medium);
+        }
+        
+        /* 进度颜色 */
+        .progress-number.completed {
+            background-color: #dcfce7;
+            color: #10b981;
+        }
+        
+        .progress-number.in-progress {
+            background-color: #fef3c7;
+            color: #f59e0b;
+        }
+        
+        .progress-number.not-started {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+        }
+        
+        /* 代码高亮 */
+        .code-keyword {
+            color: #fbbf24;
+        }
+        
+        .code-string {
+            color: #34d399;
+        }
+        
+        .code-comment {
+            color: #94a3b8;
+        }
+        
+        .code-variable {
+            color: #a78bfa;
+        }
+        
+        .code-number {
+            color: #fb7185;
+        }
+        
+        .code-function {
+            color: #60a5fa;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: var(--white);
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-column h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.75rem;
+        }
+        
+        .footer-links a {
+            color: var(--text-medium);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+            color: var(--text-medium);
+            font-size: 0.875rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 1024px) {
+            .exercises-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 4.5rem;
+                right: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 80%;
+                max-width: 300px;
+                height: calc(100vh - 4.5rem);
+                padding: 2rem;
+                gap: 1.5rem;
+                box-shadow: -10px 0 20px -15px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+                overflow-y: auto;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .editor-controls {
+                flex-wrap: wrap;
+            }
+            
+            .exercise-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .exercise-card {
+                padding: 1.5rem;
+            }
+            
+            .solution-content {
+                padding: 1.5rem;
+            }
+            
+            .page-header {
+                padding: 1.5rem 0;
+            }
+        }
     </style>
 </head>
 <body>
-    <nav>
-        <ul class="nav-links">
-            <li><a href=" ">首页（课程大纲）</a ></li>
-            <li><a href="tutorial.html">教程详情</a ></li>
-            <li><a href="practice.html">在线练习</a ></li>
-            <li><a href="qa.html">常见问答</a ></li>
-            <li><a href="download.html">资料下载</a ></li>
-        </ul>
+    <!-- 导航栏 -->
+    <nav id="navbar" class="navbar">
+        <div class="navbar-container container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-code"></i>
+                <span>Python学习平台</span>
+            </a>
+            
+            <div id="navLinks" class="nav-links">
+                <a href="index.html" class="nav-link">首页</a>
+                <a href="tutorial.html" class="nav-link">教程</a>
+                <a href="practice.html" class="nav-link active">练习</a>
+                <a href="qa.html" class="nav-link">问答</a>
+                <a href="download.html" class="nav-link">资源</a>
+                <button id="registerButton" class="btn-primary">
+                        <i class="fas fa-user-plus"></i>
+                        注册
+                    </button>
+            </div>
+            
+            <button id="hamburger" class="hamburger">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
     </nav>
+    
+    <!-- 主内容区域 -->
+    <main class="main">
+        <div class="container">
+            <!-- Page title -->
+            <div class="page-header">
+                <h1 class="page-title">Python在线练习</h1>
+                <p class="page-subtitle">通过实践巩固知识，逐步提升你的Python编程技能</p>
+            </div>
+            
+            <!-- 进度跟踪器 -->
+            <div class="progress-tracker">
+                <h2 class="progress-title">
+                    <i class="fas fa-tasks"></i>
+                    学习进度
+                </h2>
+                <div class="progress-container">
+                    <!-- 12个任务进度项 -->
+                    <div class="progress-item active" data-task="1">
+                        <div class="progress-item-content">
+                            <div class="progress-number completed">1</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">输出Hello World</div>
+                                <div class="progress-status completed">已完成</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox checked">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="2">
+                        <div class="progress-item-content">
+                            <div class="progress-number completed">2</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">计算两个数的和</div>
+                                <div class="progress-status completed">已完成</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox checked">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="3">
+                        <div class="progress-item-content">
+                            <div class="progress-number in-progress">3</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">判断奇偶</div>
+                                <div class="progress-status in-progress">进行中</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="4">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">4</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">循环打印数字</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="5">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">5</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">计算阶乘</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="6">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">6</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">列表操作</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="7">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">7</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">字符串处理</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="8">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">8</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">函数定义</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="9">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">9</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">字典操作</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="10">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">10</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">异常处理</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="11">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">11</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">文件操作</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-item" data-task="12">
+                        <div class="progress-item-content">
+                            <div class="progress-number not-started">12</div>
+                            <div class="progress-info">
+                                <div class="progress-title-item">简单项目实践</div>
+                                <div class="progress-status not-started">未开始</div>
+                            </div>
+                        </div>
+                        <div class="progress-checkbox">
+                            <i class="fas fa-check"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 任务详情面板 -->
+            <div id="taskDetails" class="task-details active">
+                <div class="task-details-header">
+                    <h3 class="task-details-title">Task Details - Print Hello World</h3>
+                    <button class="task-details-close">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="task-details-content">
+                    <div class="task-section">
+                        <h4><i class="fas fa-book"></i> Required Knowledge</h4>
+                        <ul>
+                            <li>Understand the basic usage of Python's print() function</li>
+                            <li>Learn how to output text content in Python</li>
+                            <li>Master the basic representation of strings (using quotes)</li>
+                            <li>Understand the basic structure of Python code</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="task-section">
+                        <h4><i class="fas fa-tasks"></i> Exercises to Complete</h4>
+                        <ul>
+                            <li>Write a simple Python program</li>
+                            <li>Use the print() function to output "Hello World!"</li>
+                            <li>Run the program and observe the output</li>
+                            <li>Try outputting other text content</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="task-section">
+                        <h4><i class="fas fa-lightbulb"></i> Learning Tips</h4>
+                        <ul>
+                            <li>In Python, print() is the most basic output function</li>
+                            <li>The content to be output needs to be enclosed in quotes (single or double quotes)</li>
+                            <li>Python code doesn't need semicolons at the end</li>
+                            <li>Make sure Python environment is installed and configured correctly</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="task-actions">
+                        <button class="btn-status in-progress" id="markInProgress">
+                            <i class="fas fa-spinner"></i>
+                            Mark as In Progress
+                        </button>
+                        <button class="btn-status complete" id="markComplete">
+                            <i class="fas fa-check"></i>
+                            Mark as Completed
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 练习内容区域 -->
+            <div class="practice-container">
+                <!-- 练习任务卡片 -->
+                <div class="exercise-card">
+                    <div class="exercise-header">
+                        <div class="exercise-number">1</div>
+                        <div class="exercise-info">
+                            <h3>输出Hello World</h3>
+                            <div class="exercise-tags">
+                                <span class="exercise-tag">print()</span>
+                                <span class="exercise-tag">基础输出</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="exercise-description">
+                        <p>第一个Python程序，学习如何使用print()函数输出文本到控制台。</p>
+                        <p>任务要求：编写程序在控制台输出"Hello World!"。</p>
+                    </div>
+                    
+                    <div class="exercise-hints">
+                        <div class="exercise-hints-title">
+                            <i class="fas fa-lightbulb"></i>
+                            <span>提示</span>
+                        </div>
+                        <p>使用Python的print()函数输出文本。将要输出的内容放在括号内，并用引号括起来。</p>
+                        <p>例如：<code>print("content")</code></p>
+                    </div>
+                    
+                    <!-- 代码编辑器区域 -->
+                    <div class="editor-section">
+                        <div class="editor-header">
+                            <div class="editor-title">
+                                <i class="fas fa-code"></i>
+                                <span>代码编辑器</span>
+                            </div>
+                            <div class="editor-controls">
+                                <button class="editor-btn run" id="runCode">
+                                    <i class="fas fa-play"></i>
+                                    运行
+                                </button>
+                                <button class="editor-btn clear" id="clearCode">
+                                    <i class="fas fa-trash-alt"></i>
+                                    清空
+                                </button>
+                                <button class="editor-btn" id="resetCode">
+                                    <i class="fas fa-redo"></i>
+                                    重置
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="codeEditor" class="code-editor"># 在此处编写代码
+# 请输出 "Hello World!"
 
-    <div class="container">
-        <h1>Python在线练习 - 实时代码测试</h1>
-        <p>请在下方编辑器中编写代码，点击「运行代码」验证结果，完成练习后可查看答案</p >
-
-        <!-- 练习1：计算1-100的和 -->
-        <div class="exercise">
-            <h2>练习1：计算1到100的总和</h2>
-            <p>要求：使用循环计算1+2+...+100的结果</p >
-            <textarea class="code-editor" id="code1" placeholder="请在此编写Python代码...">
-# 请编写代码计算1到100的和
-sum = 0
-# 你的代码开始
-# 你的代码结束
-print(sum)</textarea>
-            <button onclick="runCode('code1', 'output1', 5050)">运行代码</button>
-            <button class="reset-btn" onclick="resetCode('code1')">重置代码</button>
-            <div class="output" id="output1"></div>
-            <button onclick="showAnswer('answer1')">查看参考答案</button>
-            <div id="answer1" style="display: none; margin-top: 1rem;" class="code-block">
-sum = 0<br>
-for i in range(1, 101):<br>
-    &nbsp;&nbsp;sum += i<br>
-print(sum)  # 输出：5050
+</textarea>
+                    </div>
+                    
+                    <!-- 输出结果区域 -->
+                    <div class="output-section">
+                        <div class="output-header">
+                            <div class="output-title">
+                                <i class="fas fa-terminal"></i>
+                                <span>输出结果</span>
+                            </div>
+                        </div>
+                        <div id="outputContent" class="output-content"># 运行代码后，结果将显示在这里</div>
+                    </div>
+                </div>
+                
+                <!-- 答案参考区域 -->
+                <div class="solution-section">
+                    <div class="solution-header">
+                        <h3>答案参考</h3>
+                        <button id="toggleSolution" class="solution-toggle">
+                            <i class="fas fa-eye"></i>
+                            <span>查看答案</span>
+                        </button>
+                    </div>
+                    
+                    <div id="solutionContent" class="solution-content">
+                        <div class="solution-explanation">
+                            <h4>解题思路</h4>
+                            <p>这是最基础的Python程序。只需使用print()函数，并将"Hello World!"作为其参数传递即可。</p>
+                            <p>print()函数是Python中最常用的输出函数，它可以将括号内的内容打印到控制台。</p>
+                        </div>
+                        
+                        <div class="solution-code-header">
+                            <div class="solution-title">
+                                <i class="fas fa-code"></i>
+                                <span>参考代码</span>
+                            </div>
+                        </div>
+                        <div class="solution-code">
+<span class="code-keyword">print</span>(<span class="code-string">"Hello World!"</span>)</div>
+                    </div>
+                </div>
             </div>
         </div>
+    </main>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content container">
+            <div class="footer-column">
+                <h4>关于我们</h4>
+                <p>Python编程入门教育网站致力于为初学者提供高质量的Python学习资源和实践指导。</p>
+                <p>让编程变得简单而有趣！</p>
+            </div>
+            
+            <div class="footer-column">
+                <h4>学习资源</h4>
+                <ul class="footer-links">
+                    <li><a href="tutorial.html"><i class="fas fa-book"></i> Python教程</a></li>
+                    <li><a href="practice.html"><i class="fas fa-code"></i> 在线练习</a></li>
+                    <li><a href="download.html"><i class="fas fa-download"></i> 资源下载</a></li>
+                    <li><a href="qa.html"><i class="fas fa-question-circle"></i> 常见问答</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h4>联系我们</h4>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-envelope"></i> contact@pythonedu.com</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> 400-123-4567</a></li>
+                    <li><a href="#"><i class="fab fa-github"></i> GitHub</a></li>
+                    <li><a href="#"><i class="fab fa-weixin"></i> 微信公众号</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Python编程入门教育网站 版权所有</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script>
+        // Define detailed data for 12 tasks
+        const tasks = {
+            '1': {
+                title: 'Python基础语法',
+                status: 'completed',
+                content: '需要掌握的内容:<br>- Python基本语法规则<br>- 变量和数据类型<br>- 基本输入输出函数',
+                practice: '练习: 输出Hello World',
+                tips: "学习提示：注意Python的缩进规则，这是语法的一部分",
+                exerciseId: '1'
+            },
+            '2': {
+                title: '算术运算',
+                status: 'completed',
+                content: '需要掌握的内容:<br>- 基本算术运算符<br>- 变量赋值<br>- 表达式计算',
+                practice: '练习: 计算两个数的和',
+                tips: '学习提示：注意变量命名规则和数据类型转换',
+                exerciseId: '2'
+            },
+            '3': {
+                title: '条件语句',
+                status: 'in-progress',
+                content: '需要掌握的内容:<br>- if语句的基本结构<br>- else和elif分支<br>- 逻辑和比较运算符',
+                practice: '练习: 判断奇偶',
+                tips: '学习提示：条件语句中的缩进非常重要',
+                exerciseId: '3'
+            },
+            '4': {
+                title: '循环结构',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 使用for循环<br>- range()函数<br>- 循环控制语句',
+                practice: '练习: 循环打印数字',
+                tips: '学习提示：注意range()函数参数的含义',
+                exerciseId: '4'
+            },
+            '5': {
+                title: '函数基础',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 函数定义和调用<br>- 参数传递<br>- 返回值',
+                practice: '练习: 计算阶乘',
+                tips: '学习提示：理解递归概念但谨慎使用',
+                exerciseId: '5'
+            },
+            '6': {
+                title: '列表操作',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 创建和访问列表<br>- 列表的增删改查<br>- 列表常用方法',
+                practice: '练习: 列表操作',
+                tips: '学习提示：列表是可变对象，操作时注意引用关系',
+                exerciseId: '6'
+            },
+            '7': {
+                title: '字符串处理',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 字符串基本操作<br>- 字符串方法<br>- 字符串格式化',
+                practice: '练习: 字符串处理',
+                tips: '学习提示：字符串是不可变对象',
+                exerciseId: '7'
+            },
+            '8': {
+                title: '函数定义',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 函数定义和调用<br>- 参数传递<br>- 返回值',
+                practice: '练习: 函数定义与调用',
+                tips: '学习提示：函数提高代码复用性',
+                exerciseId: '8'
+            },
+            '9': {
+                title: '字典操作',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 创建和使用字典<br>- 字典的增删改查<br>- 键值对遍历',
+                practice: '练习: 字典操作',
+                tips: '学习提示：字典是无序的键值对集合',
+                exerciseId: '9'
+            },
+            '10': {
+                title: '异常处理',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- try-except语句<br>- 常见异常类型<br>- 抛出和捕获异常',
+                practice: '练习: 异常处理',
+                tips: '学习提示：避免使用空except块',
+                exerciseId: '10'
+            },
+            '11': {
+                title: '文件操作',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 文件的打开和关闭<br>- 文件读写操作<br>- 文件模式',
+                practice: '练习: 文件操作',
+                tips: '学习提示：记得关闭文件或使用with语句',
+                exerciseId: '11'
+            },
+            '12': {
+                title: '简单项目实践',
+                status: 'not-started',
+                content: '需要掌握的内容:<br>- 所学知识的综合应用<br>- 问题分析与解决<br>- 代码组织与优化',
+                practice: '练习: 猜数字游戏',
+                tips: '学习提示：享受编程的乐趣！',
+                exerciseId: '12'
+            }
+        };
 
-        <!-- 练习
+        // 初始化进度状态显示
+        function initializeProgressTracker() {
+            const progressItems = document.querySelectorAll('.progress-item');
+            progressItems.forEach(item => {
+                const taskId = item.getAttribute('data-task');
+                const task = tasks[taskId];
+                if (task) {
+                    // 设置初始状态
+                    updateTaskStatus(taskId, task.status);
+                    
+                    // 设置任务标题
+                    const taskTitle = item.querySelector('.task-title');
+                    if (taskTitle) {
+                        taskTitle.textContent = `${taskId}. ${task.title}`;
+                    }
+                }
+            });
+        }
+
+        // Update task status
+        function updateTaskStatus(taskId, status) {
+            const progressItem = document.querySelector(`.progress-item[data-task="${taskId}"]`);
+            if (!progressItem) return;
+            
+            // Remove all status classes
+            progressItem.classList.remove('status-completed', 'status-in-progress', 'status-not-started');
+            
+            // Add new status class
+            progressItem.classList.add(`status-${status}`);
+            
+            // Update checkbox status
+            const checkbox = progressItem.querySelector('.task-checkbox');
+            if (checkbox) {
+                // Ensure checkbox is interactive
+                if (status === 'completed') {
+                    checkbox.checked = true;
+                    checkbox.disabled = true;
+                } else {
+                    checkbox.checked = false; // Don't show check for non-completed status
+                    checkbox.disabled = false;
+                }
+            }
+            
+            // Update progress indicator
+            const progressIndicator = progressItem.querySelector('.progress-indicator');
+            if (progressIndicator) {
+                let iconClass = 'fa-circle';
+                
+                switch(status) {
+                    case 'completed':
+                        iconClass = 'fa-check-circle';
+                        break;
+                    case 'in-progress':
+                        iconClass = 'fa-spinner';
+                        break;
+                }
+                
+                // Remove all icon and text classes
+                progressIndicator.className = 'progress-indicator';
+                progressIndicator.innerHTML = `<i class="fas ${iconClass}"></i>`;
+            }
+            
+            // Update task data
+            tasks[taskId].status = status;
+        }
+
+        // 更新任务详情
+        function updateTaskDetails(taskId) {
+            const task = tasks[taskId];
+            if (!task) return;
+            
+            const taskDetailsContainer = document.getElementById('taskDetails');
+            if (!taskDetailsContainer) return;
+            
+            // 更新任务详情内容
+            const detailsHTML = `
+                <div class="task-details-header">
+                    <h3>${task.title}</h3>
+                    <span class="task-status">当前状态：${getStatusText(task.status)}</span>
+                </div>
+                <div class="task-details-content">
+                    <div class="content-section">
+                        <h4>需要掌握的内容</h4>
+                        <div class="content-text">${task.content}</div>
+                    </div>
+                    <div class="practice-section">
+                        <h4>相关练习</h4>
+                        <div class="practice-text">${task.practice}</div>
+                    </div>
+                    <div class="tips-section">
+                        <h4>学习提示</h4>
+                        <div class="tips-text">${task.tips}</div>
+                    </div>
+                </div>
+            `;
+            
+            taskDetailsContainer.innerHTML = detailsHTML;
+            taskDetailsContainer.style.display = 'block';
+            
+            // 如果有对应的练习，更新练习内容
+            if (task.exerciseId && exercises[task.exerciseId]) {
+                updateExerciseContent(task.exerciseId);
+            }
+        }
+
+        // Get status text
+        function getStatusText(status) {
+            switch(status) {
+                case 'completed': return 'Completed';
+                case 'in-progress': return 'In Progress';
+                default: return 'Not Started';
+            }
+        }
+
+        // 切换任务状态
+        function toggleTaskStatus(taskId) {
+            const task = tasks[taskId];
+            if (!task || task.status === 'completed') return;
+            
+            // 检查前一个任务
+            const prevTaskId = String(parseInt(taskId) - 1);
+            if (prevTaskId >= 1 && tasks[prevTaskId].status !== 'completed') {
+                alert('Please complete the previous task first!');
+                // 重置复选框状态
+                const checkbox = document.querySelector(`.progress-item[data-task="${taskId}"] .task-checkbox`);
+                if (checkbox) checkbox.checked = false;
+                return;
+            }
+            
+            // 直接将任务设为已完成，无论当前是未开始还是进行中
+            updateTaskStatus(taskId, 'completed');
+            
+            // 自动将下一个任务设为进行中
+            const nextTaskId = String(parseInt(taskId) + 1);
+            if (nextTaskId <= 12 && tasks[nextTaskId].status === 'not-started') {
+                updateTaskStatus(nextTaskId, 'in-progress');
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', () => {
+            // 初始化进度跟踪器
+            initializeProgressTracker();
+            
+            // Add click event listeners to progress items
+            const progressItems = document.querySelectorAll('.progress-item');
+            progressItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    // If clicking the checkbox, do not execute the selection operation
+                    if (e.target.tagName === 'INPUT' && e.target.type === 'checkbox') {
+                        return;
+                    }
+                    
+                    const taskId = item.getAttribute('data-task');
+                    updateTaskDetails(taskId);
+                    
+                    // Highlight the selected progress item
+                    progressItems.forEach(i => i.classList.remove('active'));
+                    item.classList.add('active');
+                });
+            });
+            
+            // Add click event listeners to checkboxes
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const taskId = checkbox.closest('.progress-item').getAttribute('data-task');
+                    const task = tasks[taskId];
+                    
+                    if (!task || task.status === 'completed') {
+                        // Completed tasks are not allowed to be modified
+                        checkbox.checked = true;
+                        return;
+                    }
+                    
+                    if (checkbox.checked) {
+                        // Directly toggle task status
+                        toggleTaskStatus(taskId);
+                        // Update status display in task details
+                        updateTaskDetails(taskId);
+                    } else {
+                        // If unchecked, set status to not-started
+                        updateTaskStatus(taskId, 'not-started');
+                        updateTaskDetails(taskId);
+                    }
+                });
+                
+                // Add click event to ensure direct click can also trigger status change
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent event bubbling to parent element
+                });
+            });
+            
+            // Default display of the first task's details
+            if (tasks['1']) {
+                updateTaskDetails('1');
+                const firstTask = document.querySelector('.progress-item[data-task="1"]');
+                if (firstTask) {
+                    firstTask.classList.add('active');
+                }
+            }
+        });
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.75rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)';
+            } else {
+                navbar.style.padding = '1rem';
+                navbar.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
+            }
+        });
+        
+        // Hamburger menu interaction
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            
+            // Toggle hamburger menu icon
+            const icon = hamburger.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        duration: 400
+                    });
+                    
+                    // Close mobile menu (if open)
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        const icon = hamburger.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+        
+        // Code editor functionality
+        const codeEditor = document.getElementById('codeEditor');
+        const outputContent = document.getElementById('outputContent');
+        const runButton = document.getElementById('runCode');
+        const clearButton = document.getElementById('clearCode');
+        const resetButton = document.getElementById('resetCode');
+        
+        // Simulate Python code execution (Note: This is just a simple simulation, actual environment requires backend support)
+        // First runButton event listener removed to avoid duplication
+        
+        // Clear code editor
+        clearButton.addEventListener('click', () => {
+            codeEditor.value = '';
+            outputContent.textContent = "# After running the code, the results will be displayed here";
+        });
+        
+        // Reset code editor
+        resetButton.addEventListener('click', () => {
+            codeEditor.value = "# Write your code here\n# Please output \"Hello World!\"\n\n";
+            outputContent.textContent = "# After running the code, the results will be displayed here";
+        });
+        
+        // Solution reference toggle
+        const toggleSolution = document.getElementById('toggleSolution');
+        const solutionContent = document.getElementById('solutionContent');
+        
+        toggleSolution.addEventListener('click', () => {
+            solutionContent.classList.toggle('active');
+            
+            const icon = toggleSolution.querySelector('i');
+            const text = toggleSolution.querySelector('span');
+            
+            if (solutionContent.classList.contains('active')) {
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+                text.textContent = 'Hide Answer';
+            } else {
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+                text.textContent = 'Show Answer';
+            }
+        });
+        
+        // Define detailed information for all exercises
+        const exercises = {
+            '1': {
+                title: 'Print Hello World',
+                tags: ['print()', 'Basic Output'],
+                description: 'Your first Python program, learning how to use the print() function to output text to the console.\nTask requirements: Write a program that outputs "Hello World!" to the console.',
+                hints: 'Use Python\'s print() function to output text, place the content you want to output in parentheses and enclose it with quotes.\nExample: print("content")',
+                initialCode: '# Write your code here\n# Please output "Hello World!"\n\n',
+                solution: {
+                    explanation: 'This is the most basic Python program, you just need to use the print() function and pass "Hello World!" as an argument to it.\nThe print() function is the most commonly used output function in Python, it can print the content in parentheses to the console.',
+                    code: 'print("Hello World!")'
+                }
+            },
+            '2': {
+                title: 'Calculate the Sum of Two Numbers',
+                tags: ['Variables', 'Addition Operation'],
+                description: 'Learn how to perform basic arithmetic operations in Python.\nTask requirements: Create two variables and assign values to them, then calculate their sum and output the result.',
+                hints: '1. You can use the assignment operator (=) to create variables and assign values\n2. Use the addition operator (+) to perform addition\n3. Use the print() function to output the result',
+                initialCode: '# Write your code here\n# Create two variables and calculate their sum\n\n# For example:\n# num1 = 5\n# num2 = 10\n# sum = num1 + num2\n# print(sum)\n',
+                solution: {
+                    explanation: 'This exercise demonstrates how to create variables, perform arithmetic operations, and output results. We first define two variables and assign values to them, then use the addition operator to calculate their sum, and finally print the result.',
+                    code: 'num1 = 5\nnum2 = 10\nsum_result = num1 + num2\nprint(sum_result)'
+                }
+            },
+            '3': {
+                title: 'Check Odd/Even',
+                tags: ['Conditional Statements', 'Modulo Operation'],
+                description: 'Learn to use conditional statements and modulo operator to determine if a number is odd or even.\nTask requirements: Input an integer, determine whether it is odd or even, and output the result.',
+                hints: '1. You can use the input() function to get user input\n2. The modulo operator (%) can be used to calculate remainders\n3. If a number has a remainder of 0 when divided by 2, it is even; otherwise, it is odd',
+                initialCode: '# Write your code here\n# Determine if a number is odd or even\n\n# Get user input\n# num = int(input("Please enter an integer: "))\n\n# Use the method in comments to determine odd/even\n',
+                solution: {
+                    explanation: 'This exercise combines input handling, conditional statements, and modulo operations. We first get the user input and convert it to an integer type, then use the modulo operator to determine the remainder when the number is divided by 2, and finally output the corresponding judgment based on the remainder result.',
+                    code: 'num = int(input("Please enter an integer: "))\n\nif num % 2 == 0:\n    print(f"{num} is even")\nelse:\n    print(f"{num} is odd")'
+                }
+            },
+            '4': {
+                title: 'Loop to Print Numbers',
+                tags: ['Loops', 'range() Function'],
+                description: 'Learn how to use loop structures to repeatedly execute code blocks.\nTask requirements: Use a for loop to print all integers from 1 to 10.',
+                hints: '1. You can use a for loop and range() function to iterate through a series of numbers\n2. range(a, b) generates a sequence of numbers from a to b-1\n3. Use the print() function to output each number',
+                initialCode: '# Write your code here\n# Use a for loop to print all integers from 1 to 10\n\n# For example:\n# for i in range(1, 11):\n#     print(i)\n',
+                solution: {
+                    explanation: 'This exercise demonstrates how to use for loops and the range() function to generate and iterate through a sequence of numbers. range(1, 11) generates a sequence of numbers from 1 to 10 (excluding 11), and then the for loop takes each number in turn and prints it.',
+                    code: 'for i in range(1, 11):\n    print(i)'
+                }
+            },
+            '5': {
+                title: 'Calculate Factorial',
+                tags: ['Loops', 'Multiplication Operation'],
+                description: 'Learn how to use loops to calculate the factorial of a number.\nTask requirements: Write a program that calculates and outputs the factorial of an integer.',
+                hints: '1. Definition of factorial: n! = n × (n-1) × (n-2) × ... × 2 × 1\n2. You can use a for loop to multiply from 1 to n\n3. Initialize a variable (e.g., factorial = 1) to store the intermediate result',
+                initialCode: '# Write your code here\n# Calculate the factorial of a number\n\n# Set a number\nn = 5\n\n# Initialize factorial result\nfactorial = 1\n\n# Use a loop to calculate factorial\n',
+                solution: {
+                    explanation: 'This exercise combines the concepts of loops and cumulative multiplication. We first set the number for which to calculate the factorial, initialize the result variable to 1, then use a for loop from 1 to that number, multiplying each number in turn into the result variable, and finally output the calculation result.',
+                    code: 'n = 5\nfactorial = 1\n\n# Calculate factorial\nfor i in range(1, n + 1):\n    factorial *= i\n\nprint(f"The factorial of {n} is: {factorial}")'
+                }
+            },
+            '6': {
+                title: 'List Operations',
+                tags: ['Lists', 'Basic Operations'],
+                description: 'Learn how to create and manipulate Python lists.\nTask requirements: Create a list with 5 elements, then perform add, delete, modify, and access operations.',
+                hints: '1. You can use square brackets [] to create a list\n2. Use the append() method to add elements\n3. Use the remove() method or del statement to delete elements\n4. Use indexes to access and modify list elements',
+                initialCode: '# Write your code here\n# Create and manipulate a list\n\n# Create a list with 5 elements\nmy_list = [1, 2, 3, 4, 5]\n\n# 1. Add a new element\n\n# 2. Delete an element\n\n# 3. Modify an element\n\n# 4. Print the modified list\n',
+                solution: {
+                    explanation: 'This exercise demonstrates the basic operations of Python lists. We first create a list with 5 elements, then use the append() method to add a new element, use the remove() method to delete a specific element, use indexing to modify an element, and finally print the modified complete list.',
+                    code: '# Create a list with 5 elements\nmy_list = [1, 2, 3, 4, 5]\n\n# 1. Add a new element\nmy_list.append(6)\n\n# 2. Delete an element\nmy_list.remove(3)\n\n# 3. Modify an element\nmy_list[0] = 10\n\n# 4. Print the modified list\nprint("Modified list:", my_list)'
+                }
+            },
+            '7': {
+                title: 'String Processing',
+                tags: ['Strings', 'String Methods'],
+                description: 'Learn basic operations and common methods of Python strings.\nTask requirements: Create a string, then perform concatenation, slicing, and call string methods.',
+                hints: '1. Strings can be concatenated using the + operator\n2. Use slicing to get a part of the string\n3. Common string methods: upper(), lower(), strip(), replace(), etc.',
+                initialCode: '# Write your code here\n# String processing exercise\n\n# Create a string\ntext = "  Hello, Python!  "\n\n# 1. Print the original string\n\n# 2. Convert the string to uppercase and print\n\n# 3. Remove whitespace from both ends of the string and print\n\n# 4. Replace "Python" with "World" and print\n',
+                solution: {
+                    explanation: 'This exercise demonstrates the basic operations and common methods of Python strings. We first create a string, then demonstrate how to convert it to uppercase, remove whitespace characters, and replace substrings. It should be noted that strings in Python are immutable, so these methods all return new strings instead of modifying the original string.',
+                    code: '# Create a string\ntext = "  Hello, Python!  "\n\n# 1. Print the original string\nprint("Original string:", text)\n\n# 2. Convert the string to uppercase and print\nprint("Uppercase string:", text.upper())\n\n# 3. Remove whitespace from both ends of the string and print\nprint("After removing whitespace:", text.strip())\n\n# 4. Replace "Python" with "World" and print\nprint("After replacement:", text.replace("Python", "World"))'
+                }
+            },
+            '8': {
+                title: 'Function Definition',
+                tags: ['Functions', 'def', 'Parameters', 'Return Values'],
+                description: 'Learn how to define and call functions in Python.\nTask requirements: Define a function that accepts two parameters, calculates their product, and returns the result.',
+                hints: '1. Use the def keyword to define a function\n2. Specify function parameters in parentheses\n3. Use the return statement to return the result\n4. You need to pass the corresponding parameters when calling the function',
+                initialCode: '# Write your code here\n# Function definition and calling exercise\n\n# Define a function that calculates the product of two numbers\n# def multiply(a, b):\n#     # Calculate the product\n#     # Return the result\n\n# Call the function and print the result\n',
+                solution: {
+                    explanation: 'This exercise demonstrates how to define and call functions in Python. We define a function named multiply that accepts two parameters a and b, calculates their product, and returns the result using the return statement. Then we call this function and print the result. Functions are an important way to reuse code and can encapsulate repetitive logic.',
+                    code: '# Define a function that calculates the product of two numbers\ndef multiply(a, b):\n    # Calculate the product\n    result = a * b\n    # Return the result\n    return result\n\n# Call the function and print the result\nproduct = multiply(6, 7)\nprint(f"The product of 6 and 7 is: {product}")'
+                }
+            },
+            '9': {
+                title: 'Dictionary Operations',
+                tags: ['Dictionaries', 'Key-Value Pairs', 'Dictionary Methods'],
+                description: 'Learn how to create and perform basic operations on Python dictionaries.\nTask requirements: Create a dictionary, then perform add, modify, delete, and query operations.',
+                hints: '1. Use curly braces {} to create a dictionary in the format {key1: value1, key2: value2, ...}\n2. Use dictionary[key] to access or modify values\n3. Use the del keyword to delete key-value pairs\n4. Use the in operator to check if a key exists',
+                initialCode: '# Write your code here\n# Dictionary operations exercise\n\n# Create a dictionary containing personal information\nperson = {\n    "name": "John",\n    "age": 25,\n    "city": "Beijing"\n}\n\n# 1. Print the entire dictionary\n\n# 2. Add a new key-value pair "job": "Engineer"\n\n# 3. Modify the value of age to 26\n\n# 4. Check if the "gender" key exists, add it if it doesn\'t\n\n# 5. Print the final dictionary\n',
+                solution: {
+                    explanation: 'This exercise demonstrates the basic operations of Python dictionaries. A dictionary is a key-value pair data structure that allows us to quickly look up corresponding values through keys. In this exercise, we created a dictionary and demonstrated how to add new key-value pairs, modify existing values, check if keys exist, and print the entire dictionary. Dictionaries are very useful data structures in Python, especially suitable for storing mapped data.',
+                    code: '# Create a dictionary containing personal information\nperson = {\n    "name": "John",\n    "age": 25,\n    "city": "Beijing"\n}\n\n# 1. Print the entire dictionary\nprint("Original dictionary:", person)\n\n# 2. Add a new key-value pair "job": "Engineer"\nperson["job"] = "Engineer"\n\n# 3. Modify the value of age to 26\nperson["age"] = 26\n\n# 4. Check if the "gender" key exists, add it if it doesn\'t\nif "gender" not in person:\n    person["gender"] = "Male"\n\n# 5. Print the final dictionary\nprint("Modified dictionary:", person)'
+                }
+            },
+            '10': {
+                title: 'Exception Handling',
+                tags: ['Exceptions', 'try-except', 'Error Handling'],
+                description: 'Learn how to handle exceptions in Python.\nTask requirements: Write a program that attempts to convert user input to an integer, and if it fails, catch the exception and give a friendly prompt.',
+                hints: '1. Use try-except statements to catch exceptions\n2. Use the input() function to get user input\n3. Use the int() function to try to convert the input to an integer\n4. Handle possible ValueError exceptions in the except block',
+                initialCode: '# Write your code here\n# Exception handling exercise\n\n# Try to get user input and convert it to an integer\ntry:\n    # Get user input\n    # user_input = input("Please enter an integer: ")\n    # Try to convert to integer\n    # num = int(user_input)\n    # Print success message\nexcept ValueError:\n    # Handle the case where input cannot be converted to an integer\n',
+                solution: {
+                    explanation: 'This exercise demonstrates how to use try-except statements to handle exceptions in Python. In actual programming, user input may not conform to the expected format, or various errors may be encountered during program execution. Using exception handling can make the program more robust. In this exercise, we try to convert user input to an integer, if the user inputs non-numeric characters, a ValueError exception will be thrown, and we catch this exception in the except block and provide a friendly error prompt.',
+                    code: '# Exception handling exercise\n\n# Try to get user input and convert it to an integer\ntry:\n    # Get user input\n    user_input = input("Please enter an integer: ")\n    # Try to convert to integer\n    num = int(user_input)\n    # Print success message\n    print(f"Successfully converted to integer: {num}")\nexcept ValueError:\n    # Handle the case where input cannot be converted to an integer\n    print("Error: Please enter a valid integer!")'
+                }
+            },
+            '11': {
+                title: 'File Operations',
+                tags: ['Files', 'Reading/Writing', 'with Statement'],
+                description: 'Learn how to perform file reading and writing operations in Python.\nTask requirements: Write a program that writes content to a file, then reads and displays it.',
+                hints: '1. Use the open() function to open files, specifying the mode (\'w\' for writing, \'r\' for reading)\n2. It is recommended to use the with statement to automatically manage file opening and closing\n3. Use the write() method to write content\n4. Use the read() method to read content',
+                initialCode: '# Write your code here\n# File operations exercise\n\n# 1. Write content to a file\n# with open("example.txt", "w") as f:\n#     # Write some content\n\n# 2. Read file content\n# with open("example.txt", "r") as f:\n#     # Read content and print\n',
+                solution: {
+                    explanation: 'This exercise demonstrates file reading and writing operations in Python. File operations are common tasks in programming, and Python provides simple yet powerful file handling capabilities. In this exercise, we use the with statement to open files, which ensures that files are automatically closed after operations are completed, avoiding resource leaks. We first open a file in write mode and write some content, then open the file in read mode and read the content.',
+                    code: '# File operations exercise\n\n# 1. Write content to a file\nwith open("example.txt", "w") as f:\n    f.write("This is the first line of content.\n")\n    f.write("This is the second line of content.\n")\n    f.write("This is a Python file operations exercise.")\n\nprint("Content has been successfully written to the file.")\n\n# 2. Read file content\nwith open("example.txt", "r") as f:\n    content = f.read()\n    print("\nFile content is as follows:")\n    print(content)'
+                }
+            },
+            '12': {
+                title: 'Simple Project Practice',
+                tags: ['Comprehensive', 'Project', 'Functions', 'Conditional Statements'],
+                description: 'Comprehensively apply the knowledge learned to complete a simple number guessing game.\nTask requirements: The computer randomly generates a number between 1-100, the player guesses, and prompts are given based on the guess until the correct answer is guessed.',
+                hints: '1. Use the random module to generate random numbers\n2. Use the input() function to get player input\n3. Use conditional statements to compare the guess with the target number\n4. Use loops to allow the player to guess multiple times',
+                initialCode: '# Write your code here\n# Number guessing game\n\n# Import random module\n# import random\n\n# Generate random number\n# target = random.randint(1, 100)\n\n# Prompt message\n# print("Number guessing game! I\'ve thought of a number between 1 and 100, can you guess it?")\n\n# Loop to allow player to guess\n# while True:\n#     # Get player input\n#     # guess = int(input("Please enter your guess: "))\n#     \n#     # Compare and give hints\n#     # Exit loop when player guesses correctly\n',
+                solution: {
+                    explanation: 'This exercise is a comprehensive project that combines knowledge points such as random number generation, user input, conditional statements, and loops. We first import the random module and generate a random number between 1 and 100, then use a while loop to allow the player to guess multiple times, giving hints of "too small", "too big", or "correct" based on the player\'s guess, and exit the loop when the player guesses correctly. This game demonstrates how to combine multiple Python basic knowledge points to solve practical problems.',
+                    code: '# Number guessing game\n\n# Import random module\nimport random\n\n# Generate random number\ntarget = random.randint(1, 100)\n\n# Prompt message\nprint("Number guessing game! I\'ve thought of a number between 1 and 100, can you guess it?")\n\n# Loop to allow player to guess\nwhile True:\n    # Get player input\n    guess = int(input("Please enter your guess: "))\n    \n    # Compare and give hints\n    if guess < target:\n        print("Too small! Try again.")\n    elif guess > target:\n        print("Too big! Try again.")\n    else:\n        print("Congratulations, you guessed correctly!")\n        break  # Exit loop when player guesses correctly'
+                }
+            }
+        };
+
+        // 更新练习内容函数
+        function updateExerciseContent(exerciseId) {
+            const exercise = exercises[exerciseId];
+            if (!exercise) return;
+            
+            // Update exercise number
+            const exerciseNumber = document.querySelector('.exercise-number');
+            exerciseNumber.textContent = exerciseId;
+            
+            // Update exercise title
+            const exerciseTitle = document.querySelector('.exercise-info h3');
+            exerciseTitle.textContent = exercise.title;
+            
+            // Update exercise tags
+            const exerciseTags = document.querySelector('.exercise-tags');
+            exerciseTags.innerHTML = exercise.tags.map(tag => `<span class="exercise-tag">${tag}</span>`).join('');
+            
+            // Update exercise description
+            const exerciseDescription = document.querySelector('.exercise-description');
+            exerciseDescription.innerHTML = exercise.description.split('\n').map(p => `<p>${p}</p>`).join('');
+            
+            // Update exercise hints
+            const exerciseHints = document.querySelector('.exercise-hints');
+            const hintsContent = exerciseHints.querySelector('p');
+            hintsContent.innerHTML = exercise.hints.split('\n').join('<br>');
+            
+            // Update code editor initial content
+            codeEditor.value = exercise.initialCode;
+            
+            // Update reference answer
+            const solutionExplanation = document.querySelector('.solution-explanation p');
+            solutionExplanation.innerHTML = exercise.solution.explanation.split('\n').join('<br>');
+            
+            const solutionCode = document.querySelector('.solution-code');
+            solutionCode.innerHTML = exercise.solution.code.split('\n').map(line => {
+                // 简单的代码高亮
+                if (line.startsWith('#')) {
+                    return `<span class="code-comment">${line}</span>`;
+                } else if (line.includes('print')) {
+                    return line.replace(/print/g, '<span class="code-keyword">print</span>');
+                } else if (line.match(/\s*\w+\s*=/)) {
+                    return line.replace(/(\w+)\s*=/g, '<span class="code-variable">$1</span> =');
+                }
+                return line;
+            }).join('\n');
+            
+            // Reset output result
+            outputContent.textContent = '# After running the code, results will be displayed here';
+        }
+
+        // Update reset button functionality
+        resetButton.addEventListener('click', () => {
+            const activeExercise = document.querySelector('.progress-item.active');
+            const exerciseId = activeExercise.getAttribute('data-task');
+            codeEditor.value = exercises[exerciseId].initialCode;
+            outputContent.textContent = '# After running the code, results will be displayed here';
+        });
+        
+        // Exercise selection
+        const exerciseOptions = document.querySelectorAll('.progress-item');
+        
+        exerciseOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                // Remove active class from all options
+                exerciseOptions.forEach(opt => opt.classList.remove('active'));
+                // Add active class to current option
+                option.classList.add('active');
+                
+                // Get selected exercise number
+                const exerciseId = option.getAttribute('data-task');
+                
+                // Update exercise content
+                updateExerciseContent(exerciseId);
+            });
+        });
+        
+        // Load task status from local storage
+        function loadTaskStatus() {
+            const savedStatus = localStorage.getItem('taskStatus');
+            if (savedStatus) {
+                const statusMap = JSON.parse(savedStatus);
+                Object.entries(statusMap).forEach(([taskId, status]) => {
+                    updateTaskStatus(taskId, status);
+                });
+            }
+        }
+        
+        // Save task status to local storage
+        function saveTaskStatus(taskId, status) {
+            const savedStatus = localStorage.getItem('taskStatus');
+            const statusMap = savedStatus ? JSON.parse(savedStatus) : {};
+            statusMap[taskId] = status;
+            localStorage.setItem('taskStatus', JSON.stringify(statusMap));
+        }
+        
+        // This was a duplicate updateTaskStatus function that was removed to fix syntax error
+        
+        // Status switching logic: Not Started → In Progress → Completed
+        function getNextStatus(currentStatus) {
+            const statusOrder = ['not-started', 'in-progress', 'completed'];
+            const currentIndex = statusOrder.indexOf(currentStatus);
+            const nextIndex = (currentIndex + 1) % statusOrder.length;
+            return statusOrder[nextIndex];
+        }
+        
+        // Add click events to all checkbox buttons
+        const progressCheckboxes = document.querySelectorAll('.progress-checkbox');
+        
+        progressCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('click', (e) => {
+                // Prevent event bubbling to avoid triggering exercise selection
+                e.stopPropagation();
+                
+                const taskElement = checkbox.closest('.progress-item');
+                const taskId = taskElement.getAttribute('data-task');
+                const progressStatus = taskElement.querySelector('.progress-status');
+                
+                // Get current status
+                let currentStatus = 'not-started';
+                if (progressStatus.classList.contains('completed')) {
+                    currentStatus = 'completed';
+                } else if (progressStatus.classList.contains('in-progress')) {
+                    currentStatus = 'in-progress';
+                }
+                
+                // Get next status
+                const nextStatus = getNextStatus(currentStatus);
+                
+                // Update status
+                updateTaskStatus(taskId, nextStatus);
+                
+                // Save to local storage
+                saveTaskStatus(taskId, nextStatus);
+            });
+            
+            // Add hover effect
+            checkbox.addEventListener('mouseenter', () => {
+                checkbox.style.transform = 'scale(1.1)';
+            });
+            
+            checkbox.addEventListener('mouseleave', () => {
+                checkbox.style.transform = 'scale(1)';
+            });
+        });
+        
+        // Restore saved status when page loads
+        loadTaskStatus();
+        
+        // Update run code functionality to better adapt to different exercises
+        runButton.addEventListener('click', () => {
+            const code = codeEditor.value.trim();
+            const activeExercise = document.querySelector('.progress-item.active');
+            const exerciseId = activeExercise.getAttribute('data-task');
+            
+            if (!code) {
+                outputContent.textContent = "请输入代码后再运行！";
+                return;
+            }
+            
+            // Simulate execution results
+            let result = "";
+            
+            // Customize output results based on different exercises
+            switch(exerciseId) {
+                case '1': // Print Hello World
+                    if (code.includes('print') && (code.includes('Hello World') || code.includes('Hello World!'))) {
+                        result = "Hello World!";
+                    } else if (code.includes('print')) {
+                        const printMatch = code.match(/print\(['"](.+)['"]\)/);
+                        if (printMatch) {
+                            result = printMatch[1];
+                        } else {
+                            result = "Code executed successfully!";
+                        }
+                    } else {
+                        result = "Please use the print function to output content!";
+                    }
+                    break;
+                case '2': // Calculate the Sum of Two Numbers
+                    if (code.includes('+') && code.includes('print')) {
+                        // Try simple addition parsing
+                        const numMatch = code.match(/(\d+)\s*\+\s*(\d+)/);
+                        if (numMatch) {
+                            const sum = parseInt(numMatch[1]) + parseInt(numMatch[2]);
+                            result = sum.toString();
+                        } else {
+                            // 默认结果
+                            result = "15";
+                        }
+                    } else {
+                        result = "Please use addition operation and print the result!";
+                    }
+                    break;
+                case '3': // Check Odd/Even
+                    if (code.includes('%') && code.includes('if') && code.includes('print')) {
+                        // Check if there is number input
+                        if (code.includes('input')) {
+                            // Simulate user input 5
+                            result = "Please enter an integer: 5\n5 is Odd";
+                        } else {
+                            // Check number directly
+                            const numMatch = code.match(/(\d+)\s*%\s*2/);
+                            if (numMatch) {
+                                const num = parseInt(numMatch[1]);
+                                const isEven = num % 2 === 0;
+                                result = `${num} is ${isEven ? 'Even' : 'Odd'}`;
+                            } else {
+                                result = "Code executed successfully!";
+                            }
+                        }
+                    } else {
+                        result = "Please use modulo operation and conditional statements to check odd/even!";
+                    }
+                    break;
+                case '4': // Loop to Print Numbers
+                    if (code.includes('for') && code.includes('range') && code.includes('print')) {
+                        // Simulate output from 1 to 10
+                        result = Array.from({length: 10}, (_, i) => i + 1).join('\n');
+                    } else {
+                        result = "Please use for loop and range function to print numbers!";
+                    }
+                    break;
+                case '5': // Calculate Factorial
+                    if (code.includes('for') && code.includes('*') && code.includes('print')) {
+                        // 检查数字
+                        const numMatch = code.match(/n\s*=\s*(\d+)/);
+                        if (numMatch) {
+                            const n = parseInt(numMatch[1]);
+                            let factorial = 1;
+                            for (let i = 1; i <= n; i++) {
+                                factorial *= i;
+                            }
+                            result = `Factorial of ${n} is: ${factorial}`;
+                        } else {
+                            result = "Factorial of 5 is: 120";
+                        }
+                    } else {
+                        result = "Please use loop to calculate factorial!";
+                    }
+                    break;
+                case '6': // List Operations
+                    if (code.includes('list') || code.includes('[')) {
+                        if (code.includes('append') && code.includes('remove') && code.includes('print')) {
+                            result = "Modified list: [10, 2, 4, 5, 6]";
+                        } else {
+                            result = "Please complete list addition, deletion, modification and printing operations!";
+                        }
+                    } else {
+                        result = "Please create and manipulate a list!";
+                    }
+                    break;
+                case '7': // String Processing
+                    if (code.includes('text =') && code.includes('print') && (
+                        code.includes('upper') || code.includes('strip') || code.includes('replace')
+                    )) {
+                        result = "Original string:   Hello, Python!  \nUppercase string:   HELLO, PYTHON!  \nWithout whitespace: Hello, Python!\nAfter replacement:   Hello, World!  ";
+                    } else if (code.includes('print')) {
+                        result = "Code executed successfully!";
+                    } else {
+                        result = "Please use string methods and print the results!";
+                    }
+                    break;
+                case '8': // Function Definition
+                    if (code.includes('def ') && code.includes('return') && code.includes('print')) {
+                        if (code.includes('multiply')) {
+                            result = "Product of 6 and 7 is: 42";
+                        } else {
+                            result = "Function executed successfully!";
+                        }
+                    } else if (code.includes('def ')) {
+                        result = "Please call the function and print the result!";
+                    } else {
+                        result = "Please define a function!";
+                    }
+                    break;
+                case '9': // Dictionary Operations
+                    if (code.includes('{') && code.includes(':') && code.includes('print')) {
+                        if (code.includes('person') && (
+                            code.includes('["job"]') || code.includes('.update') || code.includes('not in')
+                        )) {
+                            result = "Original dictionary: { name: 'Zhang San', age: 25, city: 'Beijing' }\nModified dictionary: { name: 'Zhang San', age: 26, city: 'Beijing', job: 'Engineer', gender: 'Male' }";
+                        } else {
+                            result = "Dictionary operation successful!";
+                        }
+                    } else {
+                        result = "Please create a dictionary and perform operations!";
+                    }
+                    break;
+                case '10': // Exception Handling
+                    if (code.includes('try:') && code.includes('except')) {
+                        if (code.includes('ValueError')) {
+                            // Simulate two scenarios
+                            if (code.includes('user_input')) {
+                                result = "Please enter an integer: abc\nError: Please enter a valid integer!";
+                            } else {
+                                result = "Successfully converted to integer: 42";
+                            }
+                        } else {
+                            result = "Exception handling successful!";
+                        }
+                    } else {
+                        result = "Please use try-except statements to handle exceptions!";
+                    }
+                    break;
+                case '11': // File Operations
+                    if (code.includes('open(') && code.includes('with') && code.includes('print')) {
+                        if (code.includes('write(') && code.includes('read()')) {
+                            result = "Content has been successfully written to the file.\n\nFile content:\nThis is the first line.\nThis is the second line.\nThis is a Python file operation exercise.";
+                        } else {
+                            result = "File operation successful!";
+                        }
+                    } else {
+                        result = "Please use with statement for file operations!";
+                    }
+                    break;
+                case '12': // Simple Project Practice
+                    if (code.includes('import random') && code.includes('randint') && code.includes('while') && code.includes('input')) {
+                        // Simulate the interaction process of a number guessing game
+                        result = "Number Guessing Game! I'm thinking of a number between 1 and 100, can you guess it?\nPlease enter your guess: 50\nToo big! Try again.\nPlease enter your guess: 25\nToo small! Try again.\nPlease enter your guess: 37\nCongratulations, you guessed correctly!";
+                    } else {
+                        result = "Please implement the complete number guessing game logic!";
+                    }
+                    break;
+                default:
+                    if (code.includes('print')) {
+                        const printMatch = code.match(/print\(['"](.+)['"]\)/);
+                        if (printMatch) {
+                            result = printMatch[1];
+                        } else {
+                            result = "Code executed successfully!";
+                        }
+                    } else {
+                        result = "Code is running...\nNote: This is a simulated execution environment, some Python features may not work correctly.";
+                    }
+                }
+                
+                outputContent.textContent = result;
+            });
+        </script>
+    <!-- Login Modal -->
+    <div id="registerModal" class="register-modal" style="display: none;">
+        <div class="register-modal-content">
+            <div class="register-modal-header">
+                <h3>Login Account</h3>
+                <button id="closeRegisterModal" class="close-modal-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="register-modal-body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" name="username" placeholder="Please enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Please enter password" required>
+                    </div>
+                    <div class="form-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label>
+                                <input type="checkbox" id="rememberMe">
+                                Remember Me
+                            </label>
+                            <a href="#" style="color: var(--primary-color); text-decoration: none;">Forgot Password?</a>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Login
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal Styles -->
+    <style>
+        /* Login modal styles */
+        .register-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            transition: all 0.3s ease;
+        }
+        
+        .register-modal-content {
+            background-color: var(--white);
+            border-radius: var(--card-border-radius);
+            width: 100%;
+            max-width: 450px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .register-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .register-modal-header h3 {
+            margin: 0;
+            color: var(--text-dark);
+        }
+        
+        .close-modal-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.25rem;
+            color: var(--text-medium);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 0.25rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .close-modal-btn:hover {
+            background-color: #f1f5f9;
+            color: var(--text-dark);
+        }
+        
+        .register-modal-body {
+            padding: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: var(--button-border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: var(--white);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .form-group.terms input {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+        
+        .form-group.terms label {
+            margin: 0;
+            font-weight: normal;
+            color: var(--text-medium);
+        }
+        
+        .form-group.terms a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .form-group.terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .btn-primary.w-full {
+            width: 100%;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .register-modal-content {
+                width: 90%;
+                margin: 1rem;
+            }
+            
+            .register-modal-header,
+            .register-modal-body {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+
+    <!-- Login Modal JavaScript -->
+    <script>
+        // Login modal functionality
+        const registerButton = document.getElementById('registerButton');
+        const registerModal = document.getElementById('registerModal');
+        const closeRegisterModal = document.getElementById('closeRegisterModal');
+        const loginForm = document.getElementById('loginForm');
+        
+        // Show login modal
+        registerButton.addEventListener('click', () => {
+            registerModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden'; // 防止背景滚动
+        });
+        
+        // Close login modal
+        closeRegisterModal.addEventListener('click', () => {
+            registerModal.style.display = 'none';
+            document.body.style.overflow = ''; // 恢复背景滚动
+        });
+        
+        // Close modal when clicking outside
+        registerModal.addEventListener('click', (e) => {
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // Form submission handling
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form data
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const rememberMe = document.getElementById('rememberMe').checked;
+            
+            // Simple form validation
+            if (password.length < 6) {
+                alert('Password length cannot be less than 6 characters!');
+                return;
+            }
+            
+            // Simulate successful login
+            alert(`Login successful! Welcome back, ${username}!`);
+            
+            // Update navbar to show username
+            updateNavBarAfterLogin(username);
+            
+            // Reset form and close modal
+            loginForm.reset();
+            registerModal.style.display = 'none';
+            document.body.style.overflow = '';
+        });
+        
+        // Update navbar after login
+        function updateNavBarAfterLogin(username) {
+            // Create user info display element
+            const userInfo = document.createElement('div');
+            userInfo.id = 'userInfo';
+            userInfo.className = 'user-info';
+            userInfo.innerHTML = `
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <span class="user-name">${username}</span>
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn">
+                        <i class="fas fa-caret-down"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Styles
+            userInfo.style.display = 'flex';
+            userInfo.style.alignItems = 'center';
+            userInfo.style.gap = '0.5rem';
+            userInfo.style.padding = '0.5rem 1rem';
+            userInfo.style.borderRadius = 'var(--button-border-radius)';
+            userInfo.style.backgroundColor = 'var(--primary-light)';
+            userInfo.style.color = 'var(--primary-color)';
+            userInfo.style.cursor = 'pointer';
+            userInfo.style.transition = 'var(--transition)';
+            
+            // Replace register button
+            registerButton.parentNode.replaceChild(userInfo, registerButton);
+        }
+        
+        // Close modal when ESC key is pressed
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && registerModal.style.display === 'flex') {
+                registerModal.style.display = 'none';
+                document.body.style.overflow = '';
+            }
+        });
+        
+        // 进度跟踪器功能实现
+        document.addEventListener('DOMContentLoaded', () => {
+            // 从localStorage加载任务状态
+            const loadTaskStatus = () => {
+                const savedStatus = localStorage.getItem('taskStatus');
+                return savedStatus ? JSON.parse(savedStatus) : {};
+            };
+            
+            // 保存任务状态到localStorage
+            const saveTaskStatus = (status) => {
+                localStorage.setItem('taskStatus', JSON.stringify(status));
+            };
+            
+            // 获取所有进度项
+            const progressItems = document.querySelectorAll('.progress-item');
+            let taskStatus = loadTaskStatus();
+            
+            // 初始化任务状态显示
+            progressItems.forEach(item => {
+                const taskId = item.getAttribute('data-task');
+                const status = taskStatus[taskId] || 'not-started';
+                updateTaskStatus(item, status);
+            });
+            
+            // 为每个对勾按钮添加点击事件
+            document.querySelectorAll('.progress-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('click', (e) => {
+                    e.stopPropagation(); // 防止触发父元素的点击事件
+                    
+                    const progressItem = checkbox.closest('.progress-item');
+                    const taskId = progressItem.getAttribute('data-task');
+                    const currentStatus = taskStatus[taskId] || 'not-started';
+                    
+                    // 状态循环切换: not-started -> in-progress -> completed -> not-started
+                    let newStatus;
+                    switch (currentStatus) {
+                        case 'not-started':
+                            newStatus = 'in-progress';
+                            break;
+                        case 'in-progress':
+                            newStatus = 'completed';
+                            break;
+                        case 'completed':
+                            newStatus = 'not-started';
+                            break;
+                        default:
+                            newStatus = 'not-started';
+                    }
+                    
+                    // 更新状态并保存
+                    taskStatus[taskId] = newStatus;
+                    saveTaskStatus(taskStatus);
+                    updateTaskStatus(progressItem, newStatus);
+                });
+            });
+            
+            // 更新任务状态的视觉效果
+            function updateTaskStatus(progressItem, status) {
+                const progressNumber = progressItem.querySelector('.progress-number');
+                const progressStatus = progressItem.querySelector('.progress-status');
+                const progressCheckbox = progressItem.querySelector('.progress-checkbox');
+                
+                // 移除所有状态类
+                progressNumber.classList.remove('not-started', 'in-progress', 'completed');
+                progressStatus.classList.remove('not-started', 'in-progress', 'completed');
+                progressCheckbox.classList.remove('checked');
+                
+                // 添加当前状态类
+                progressNumber.classList.add(status);
+                progressStatus.classList.add(status);
+                
+                // 更新状态文本
+                switch (status) {
+                    case 'not-started':
+                        progressStatus.textContent = '未开始';
+                        break;
+                    case 'in-progress':
+                        progressStatus.textContent = '进行中';
+                        break;
+                    case 'completed':
+                        progressStatus.textContent = '已完成';
+                        progressCheckbox.classList.add('checked');
+                        break;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
